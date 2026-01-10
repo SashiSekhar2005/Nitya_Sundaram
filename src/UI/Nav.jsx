@@ -22,7 +22,7 @@ const Nav = () => {
       <div className=" bg-white lg:flex justify-between min-w-full items-center  hidden shadow-md z-50">
         <div className="flex items-center ">
           <img
-          src="public/TechIMG/Realistic Nature Logo.png"
+          src="/public/TechIMG/Realistic Nature Logo.png"
           alt=""
           className="w-28 ms-16"
         />
