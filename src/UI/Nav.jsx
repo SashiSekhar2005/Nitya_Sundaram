@@ -19,7 +19,7 @@ const Nav = () => {
   return (
     <>
       {/* Desktop / Tablet: hidden on small screens */}
-      <div className=" bg-white lg:flex justify-between min-w-full items-center  hidden shadow-md z-50">
+      <div className=" bg-black text-white lg:flex justify-between min-w-full items-center  hidden shadow-md z-50">
         <div className="flex items-center ">
           <img
           src="/public/TechIMG/Realistic Nature Logo.png"
@@ -33,7 +33,7 @@ const Nav = () => {
           <Link to="/">HOME</Link>
           
 
-          <div className="text-black">
+          <div className="text-white">
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
