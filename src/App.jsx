@@ -29,6 +29,7 @@ import Logistics from "./Industries/Logistic.jsx";
 import Realstate from "./Industries/Realstate.jsx";
 import Media from "./Industries/Media.jsx";
 import Travel from "./Industries/Travel.jsx";
+import Join from "./pages/Join.jsx";
 
 
 
@@ -49,6 +50,7 @@ function App() {
       <Route path="/industries" element={<Industries />} />
       <Route path="/roadmap" element={<Roadmap />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/joinus" element={<Join />} />
 
       <Route path="/services">
         <Route path="/services/ai&ml" element={<Aiml />} />

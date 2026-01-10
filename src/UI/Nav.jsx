@@ -14,13 +14,12 @@ import MobileNavbar from "./Phonenav";
 
 const Nav = () => {
   const [active, setActive] = useState("dev");
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+
 
   return (
     <>
       {/* Desktop / Tablet: hidden on small screens */}
-      <div className=" bg-white lg:flex justify-between min-w-full items-center  hidden shadow-md">
+      <div className=" bg-white lg:flex justify-between min-w-full items-center  hidden shadow-md z-50">
         <div className="flex items-center ">
           <img
           src="public/TechIMG/Realistic Nature Logo.png"
@@ -235,7 +234,7 @@ const Nav = () => {
           <Link to="/roadmap" className="text-md font-bold">
             ROADMAP
           </Link>
-          <Link to="/contact" className="text-md font-bold">
+          <Link to="/joinus" className="text-md font-bold">
             JOIN US
           </Link>
           <Link to="/contact" className="text-md font-bold">

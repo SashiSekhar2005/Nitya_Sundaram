@@ -1,34 +1,35 @@
 import React from 'react';
 "use client";
+import { Link } from 'react-router';
+import { useState } from 'react';
  
 
 import { WobbleCard } from "@/components/ui/wobble-card";
+import { CardSpot } from '@/Animation/Spotcard';
 
-const Essence = () => {
+function Essence(){
   return (
-    <section id="about" className=" bg-white mb-40">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-20 items-center">
+    <section id="about" className=" bg-white mb-10 md:mb-25">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="grid md:grid-cols-2 gap-5 md:gap-20 items-center">
           <div className="relative">
             <div className="aspect-[4/5] bg-gray-100 overflow-hidden shadow-2xl">
               <img 
-                src="public/TechIMG/Businesses Trust SDH.jpg" 
+                src="/TechIMG/Businesses Trust SDH.jpg" 
                 alt="Conscious Design" 
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
+                className="w-full h-full object-cover lg:grayscale hover:grayscale-0 active:grayscale-0 transition-all duration-1000"
               />
             </div>
-            <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-[#fdfcfb] p-8 hidden md:block border border-gray-100">
-              <p className="text-sm font-serif italic text-gray-400">"Eternal Beauty in Digital Creation"</p>
-            </div>
+            
           </div>
           
           <div>
-            <span className="text-xs uppercase tracking-widest text-gray-400 mb-6 block">Our Essence</span>
-            <h2 className="text-4xl md:text-5xl font-serif mb-10 leading-tight">
+            <span className="text-xs md:text-xl uppercase tracking-widest text-gray-400 mb-2 md:mb-6 block">Our Essence</span>
+            <h2 className="text-2xl md:text-5xl font-serif mb-2 md:mb-8 leading-tight">
               Rooted in Simplicity. <br />
               Driven by Innovation.
             </h2>
-            <div className="space-y-6 text-gray-500 font-light leading-relaxed text-lg">
+            <div className="space-y-6 text-gray-700  leading-relaxed text-sm md:text-lg">
               <p>
                 Nityasundaram Production is a modern tech agency built on one belief: 
                 <span className="text-gray-900 font-normal"> Technology should serve clarity, not complexity.</span>
@@ -43,14 +44,14 @@ const Essence = () => {
               </blockquote>
             </div>
             
-            <div className="grid grid-cols-2 gap-8 mt-12">
+            <div className="grid grid-cols-2 gap-5 md:gap-8 mt-6 md:mt-12 ">
               {[
                 { label: 'Clarity', desc: 'Over clutter' },
                 { label: 'Function', desc: 'Before decoration' },
                 { label: 'Value', desc: 'Over short-term trends' },
                 { label: 'Human', desc: 'At the center' },
               ].map((item) => (
-                <div key={item.label}>
+                <div key={item.label} className='border-l-2 border-amber-700 p-2'>
                   <h4 className="text-gray-900 font-semibold text-sm uppercase tracking-wider mb-1">{item.label}</h4>
                   <p className="text-gray-400 text-sm">{item.desc}</p>
                 </div>
@@ -119,7 +120,107 @@ function WobbleCardDemo() {
       </WobbleCard>
     </div>
   );
-}
+};
+
+
+function Scrollitem(){
+
+  
+
+  const data=[{
+    category:"WEBSITE DEVELOPMENT",
+    content:"Unique, simple, fast, and SEO friendly digital homes.",
+    link:"/contact",
+    src: "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?q=80&w=3556&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    
+  },
+  {
+    category:"APP DEVELOPMENT",
+    content:"High-performance mobile solutions for every platform.",
+    link:"/contact",
+    src: "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?q=80&w=3556&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    
+  },
+  {
+    category:"CUSTOM SOFTWARE",
+    content:"Tailor-made software built for your specific workflow..",
+    link:"/contact",
+    
+  },
+  {
+    category:"AI & ML",
+    content:"Intelligence that works silently in the background.",
+    link:"/contact",
+    
+  },
+  {
+    category:"DIGITAL MARKETING",
+    content:"Growth without the noise, focused on positioning.",
+    link:"/contact",
+    
+  },
+  {
+    category:"CLOUD INFRASTRUCTURE",
+    content:"Hiring for a Staff Software Engineer",
+    link:"/contact",
+    
+  },
+]
+  return(
+    <>
+    <div className="w-full h-full  ">
+      <h2
+        className="max-w-7xl px-4 mx-auto text-center border-b-4 text-lg md:text-5xl font-bold text-neutral-800 dark:text-neutral-200 font-sans">
+        OUR EXPERTISE
+      </h2>
+      <h2
+        className="max-w-7xl px-4 mx-auto text-center text-xl md:text-5xl font-bold text-neutral-800 dark:text-neutral-200 font-sans">
+        Complete Digital Solution
+      </h2>
+      <h2
+        className="max-w-7xl px-4 mx-auto text-center text-sm md:text-5xl font-bold text-neutral-800 dark:text-neutral-200 font-sans">
+        One conscious partner for every stage of your digital evolution.
+      </h2>
+      
+    </div>
+    <div className='flex md:ms-15 gap-4 overflow-x-auto pb-4 scroll-smooth scrollbar-hide'>
+      {data.map((item,idx)=>(
+        <Link 
+          to="/contact"
+          key={idx}
+          className="relative z-10 flex-shrink-0 h-80 w-56 md:h-140 md:w-90 flex flex-col justify-between overflow-hidden rounded-3xl bg-gray-100 dark:bg-neutral-900 ">
+         
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 z-30 h-full bg-gradient-to-b from-black/50 via-transparent to-transparent" />
+          <div className="relative z-40 p-8 flex flex-col h-full justify-between">
+            <p className="text-left font-sans text-sm font-medium text-white md:text-base">
+              {item.category}
+            </p>
+            <p className="mt-2 max-w-xs text-bottom font-sans text-xs font-semibold [text-wrap:balance] text-white md:text-xl">
+              {item.content}
+            </p>
+          </div>
+          <img
+                    src={item.src}
+                    alt={item.category}
+                    
+                    className="absolute inset-0 z-10 object-cover h-full" />
+      </Link>
+      ))}
+    </div>
+    
+    </>
+  )
+};
+
+
+
+function Spotgroup(){
+  return(
+    <CardSpot />
+  )
+
+};
 
 
 
@@ -127,4 +228,4 @@ function WobbleCardDemo() {
 
 
 
-export default Essence ;
+export {Essence , Scrollitem}  ;

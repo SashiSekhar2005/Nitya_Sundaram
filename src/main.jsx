@@ -1,11 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from "react-router";
+import { HashRouter , BrowserRouter } from "react-router";
 import './index.css'
 import App from './App.jsx'
+import ScrollToTop from './UI/Scrolltotop';
 
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter>
+  
+  <HashRouter>
+    <ScrollToTop />
     <App />
-  </BrowserRouter>,
+  </HashRouter>,
 )

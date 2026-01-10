@@ -1,3 +1,7 @@
+
+ 
+
+
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 
@@ -11,7 +15,13 @@ const items = [
     subtitle: "CREATING.DESIGNING.BUILDING.INNOVATING",
   },
   {
-    title: "WEB . MOBILE . AI . BRAND . SOFTWARE",
+    title: "WEB . MOBILE . AI . SOFTWARE",
+    subtitle: "WHEN INTELLIGENCE MEETS HUMAN TOUCH",
+    
+  },
+  {
+    title: "NITYA SUNDARAM PRODUCTIONS",
+    subtitle: "EVERY CRAFT IS TOUCHED WITH FEELING",
     
   },
 ];
@@ -64,14 +74,14 @@ export default function TextSequence() {
         >
           <motion.h1
             variants={lineVariants}
-            className="text-5xl md:text-5xl font-bold tracking-wide "
+            className="text-xl md:text-5xl font-bold tracking-wide "
           >
             {items[index].title}
           </motion.h1>
 
           <motion.h2
             variants={lineVariants}
-            className="text-xl md:text-3xl font-semibold tracking-wide "
+            className="text-sm md:text-3xl font-semibold tracking-wide "
           >
             {items[index].subtitle}
           </motion.h2>

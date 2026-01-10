@@ -1,8 +1,19 @@
+
+import { TimelineDemo } from '@/Animation/Timeline'
+import { VortexDemo } from '@/Animation/Vortaxback'
+import { Roadmaproduction,  Pricing } from '@/UI/Roadmapelement'
+
+
 import React from 'react'
 
 const Roadmap = () => {
   return (
-    <div>Roadmap</div>
+    <>
+    <VortexDemo />
+    <Roadmaproduction />
+    <TimelineDemo />
+    <Pricing />
+    </>
   )
 }
 
