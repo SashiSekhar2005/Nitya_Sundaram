@@ -74,7 +74,7 @@ const data = [
   {
     category: "CUSTOM SOFTWARE",
     title: "Tailor-made software built for your specific workflow..",
-    src: "https://images.unsplash.com/photo-1713869791518-a770879e60dc?q=80&w=2333&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    src: "https://images.unsplash.com/photo-1665686306574-1ace09918530?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGJ1c3NpbmVzc3xlbnwwfDF8MHx8fDI%3D",
     content: <DummyContent />,
   },
 
@@ -87,7 +87,7 @@ const data = [
   {
     category: "DIGITAL MARKETING",
     title: "Growth without the noise, focused on positioning.",
-    src: "https://images.unsplash.com/photo-1602081957921-9137a5d6eaee?q=80&w=2793&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    src: "https://images.unsplash.com/photo-1571677246347-5040036b95cc?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8ZGlnaXRhbCUyMG1hcmtldGluZ3xlbnwwfDF8MHx8fDI%3D",
     content: <DummyContent />,
   },
   {

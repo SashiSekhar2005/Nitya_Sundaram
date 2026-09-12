@@ -4,19 +4,17 @@ import { ArrowRight } from "lucide-react";
 import { WavyBackground } from "@/components/ui/wavy-background";
 import TextSequence from "@/UI/Homeanimation";
 import { Link } from "react-router";
+import { FlipWordsDemo } from "@/Textanimation.jsx/Flipword";
 
  function WavyBackgroundDemo() {
   return (
     <div className="">
-        <WavyBackground className=" mx-auto flex flex-col justify-center items-center py-32 px-6 gap-6">
-          <TextSequence />
-     
-      
-      <button className="text-white  p-20 "></button>
-      <div className="flex gap-4">
-        <Link className="bg-white border p-2 font-bold flex justify-center hover:bg-amber-300">START YOUR DIGITAL JOURNEY<ArrowRight  className="inline ms-2"/></Link>
-        <Link to="/about" className="text-white border p-2 font-bold flex justify-center hover:bg-amber-300">OUR PHILOSOPHY</Link>
-      </div>
+        <WavyBackground className=" mx-auto flex flex-col justify-center items-center  md:px-6 gap-6">
+          <FlipWordsDemo />
+      <p
+        className="max-w-3xl mx-auto text-[16px] font-semibold md:text-lg text-white dark:text-neutral-400 text-center">
+       At Nitya Sundaram Production, we turn ideas into reality—across every industry, every sector, and every product category. Our approach is not limited by boundaries . we execute visionary concepts wherever innovation is needed. From startups to established enterprises, from social initiatives to commercial ventures, we design and build solutions that are practical, scalable, and purpose-driven.
+      </p>
     </WavyBackground>
     </div>
   );

@@ -74,14 +74,14 @@ export default function TextSequence() {
         >
           <motion.h1
             variants={lineVariants}
-            className="text-xl md:text-5xl font-bold tracking-wide "
+            className="text-xl md:text-7xl font-black tracking-wide "
           >
             {items[index].title}
           </motion.h1>
 
           <motion.h2
             variants={lineVariants}
-            className="text-sm md:text-3xl font-semibold tracking-wide "
+            className="text-sm md:text-4xl font-semibold tracking-wide "
           >
             {items[index].subtitle}
           </motion.h2>

@@ -19,7 +19,7 @@ import {
 export  function Navlink() {
   return (
     <Breadcrumb>
-      <BreadcrumbList className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-xl ">
+      <BreadcrumbList className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:text-xl ">
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
             <Link href="/">Home</Link>

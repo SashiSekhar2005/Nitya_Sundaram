@@ -1,68 +1,67 @@
 import React from 'react'
 import { ArrowRight, Star, Code, PenTool, Database ,ShieldCheck, UserCheck ,Mail ,Phone , Globe ,  MapPin, Clock, Globe2, Compass   } from 'lucide-react';
+import { Link } from 'react-router';
 
 
 
 function Con(){
     return(
-        <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <section className="relative md:h-screen pt-09 pb-20 lg:pt-18 lg:pb-32 overflow-hidden ">
       {/* Background Orbs */}
       <div className="absolute top-0 -left-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
       <div className="absolute top-0 -right-4 w-72 h-72 bg-indigo-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
       <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
 
-      <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-12 relative z-10">
+
+
+      <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row flex-col-reverse items-center gap-12 relative z-10 mt-20 md:mt-0">
         <div className="lg:w-1/2 text-center lg:text-left">
+
+
           <div className="inline-flex items-center space-x-2 bg-indigo-50 border border-indigo-100 rounded-full px-4 py-1.5 mb-6">
             <Star className="w-4 h-4 text-indigo-600 fill-indigo-600" />
             <span className="text-xs font-bold text-indigo-800 uppercase tracking-widest">Global Creative Studio</span>
           </div>
+
           <h1 className="text-5xl lg:text-7xl font-extrabold text-slate-900 leading-tight mb-6">
-            Contact <span className="gradient-text">Nitya Sundaram</span> Production
+            Contact <span className="gradient-text">Nitya Sundaram</span> Productions
           </h1>
           <p className="text-lg lg:text-xl text-slate-600 max-w-2xl mb-10 leading-relaxed">
-            Where breakthrough technology meets world-class creativity. We bridge the gap between complex engineering and elegant business growth for visionary founders.
+            At Nitya Sundaram Productions, we are committed to delivering excellence in every project we undertake. Our mission is to transform your creative ideas into impactful realities through professional expertise, innovation, and dedication.
+          </p>
+          <p className="text-lg lg:text-xl text-slate-600 max-w-2xl mb-10 leading-relaxed">
+            Whether you are seeking information about our services, exploring collaboration opportunities, or planning a new project, our team is here to assist you with complete transparency and professionalism.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
             <a 
-              href="#contact" 
+              href="tel:+918637200635" 
               className="w-full sm:w-auto px-8 py-4 bg-indigo-600 text-white rounded-2xl font-bold shadow-xl shadow-indigo-200 flex items-center justify-center space-x-2 hover:bg-indigo-700 transition-all hover:-translate-y-1"
             >
               <span>Connect With Us</span>
               <ArrowRight className="w-5 h-5" />
             </a>
-            <a 
-              href="#services" 
+            <Link to="/services"
+              
               className="w-full sm:w-auto px-8 py-4 bg-white text-indigo-600 border-2 border-indigo-50 rounded-2xl font-bold flex items-center justify-center space-x-2 hover:bg-indigo-50 transition-all"
             >
               <span>Our Services</span>
-            </a>
+            </Link>
+            
           </div>
         </div>
 
-        <div className="lg:w-1/2 relative">
-          <div className="relative w-full aspect-square">
+        <div className="lg:w-1/2 w-full  relative flex justify-center">
+          <div className="relative w-full max-w-md aspect-square">
             {/* Abstract Creative-Tech Illustration */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-64 h-64 lg:w-96 lg:h-96 bg-gradient-to-tr from-indigo-500/20 to-purple-500/20 rounded-[40px] rotate-12 animate-pulse"></div>
-              <div className="absolute w-64 h-64 lg:w-96 lg:h-96 bg-gradient-to-bl from-pink-500/20 to-indigo-500/20 rounded-[40px] -rotate-12 animate-pulse animation-delay-2000"></div>
+             
+             
               
               {/* Floating Icons */}
-              <div className="absolute top-1/4 -left-4 p-5 bg-white shadow-2xl rounded-2xl animate-bounce">
-                <Code className="w-8 h-8 text-indigo-600" />
-              </div>
-              <div className="absolute bottom-1/4 -right-4 p-5 bg-white shadow-2xl rounded-2xl animate-bounce animation-delay-2000">
-                <PenTool className="w-8 h-8 text-purple-600" />
-              </div>
-              <div className="absolute -top-4 right-1/4 p-5 bg-white shadow-2xl rounded-2xl animate-bounce animation-delay-4000">
-                <Database className="w-8 h-8 text-pink-600" />
-              </div>
+              <img src="/TechIMG/Realistic Nature Logo_result2.webp" loading="lazy" alt="" className='w-90 md:w-120 object-contain' />
               
               {/* Central Logo Symbol */}
-              <div className="relative z-10 w-48 h-48 lg:w-64 lg:h-64 glass-card rounded-full flex items-center justify-center shadow-inner overflow-hidden border-2 border-white/50">
-                <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 animate-pulse"></div>
-                <div className="relative text-7xl font-black text-indigo-600">NS</div>
-              </div>
+            
             </div>
           </div>
         </div>
@@ -80,9 +79,10 @@ function Trust(){
           <div className="flex items-center space-x-5 lg:w-2/3">
             <div className="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 border-2 border-indigo-100 shadow-lg">
               <img 
-                src="https://picsum.photos/seed/nitya/200/200" 
+                src="/TechIMG/Realistic Nature Logo_result2.webp" 
                 alt="Nitya Sundaram" 
                 className="w-full h-full object-cover"
+                loading="lazy"
               />
             </div>
             <div>
@@ -97,22 +97,7 @@ function Trust(){
               </p>
             </div>
           </div>
-          <div className="flex items-center space-x-8">
-            <div className="text-center">
-              <div className="text-2xl font-bold text-slate-900">100+</div>
-              <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Projects Delivered</div>
-            </div>
-            <div className="w-px h-10 bg-slate-200"></div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-slate-900">15+</div>
-              <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Global Awards</div>
-            </div>
-            <div className="w-px h-10 bg-slate-200"></div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-slate-900">100%</div>
-              <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Client Trust</div>
-            </div>
-          </div>
+          
         </div>
       </div>
     </div>
@@ -125,21 +110,21 @@ function Concard(){
   {
     id: 'email',
     title: 'Email Us',
-    value: 'hello@nityasundaram.com',
+    value: 'info@nityasundaramproduction.com',
     sub: 'Business & Support inquiries',
     icon: <Mail className="w-6 h-6 text-indigo-600" />
   },
   {
     id: 'phone',
     title: 'Call Us',
-    value: '+1 (555) 987-6543',
-    sub: 'Mon-Fri, 9am - 6pm EST',
+    value: '+91 8637200635',
+    sub: 'Mon-Fri, 11am - 9pm ',
     icon: <Phone className="w-6 h-6 text-purple-600" />
   },
   {
     id: 'visit',
     title: 'Work Globally',
-    value: 'NYC • LON • BLR',
+    value: 'IND • NYC • BLR',
     sub: 'Remote-first, client-focused',
     icon: <Globe className="w-6 h-6 text-pink-600" />
   }
@@ -148,9 +133,9 @@ function Concard(){
         <section className="py-24 bg-slate-50">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-3xl font-extrabold text-slate-900 mb-4">Direct Communication Channels</h2>
+          <h2 className="text-3xl font-extrabold text-slate-900 mb-4">Get in Touch</h2>
           <p className="text-slate-600 max-w-2xl mx-auto">
-            Choose the most convenient way to reach out. Our global team ensures responses are prompt and personalized to your needs.
+            We welcome all inquiries and look forward to connecting with you. Reach out to us for detailed information about our productions, services, and creative solutions.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -167,7 +152,7 @@ function Concard(){
                   {card.icon}
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">{card.title}</h3>
-                <p className="text-indigo-600 font-bold text-lg mb-1">{card.value}</p>
+                <p className="text-indigo-600 font-bold text-[15px] md:text-lg mb-1">{card.value}</p>
                 <p className="text-slate-500 text-sm font-medium">{card.sub}</p>
               </div>
             </div>
@@ -199,9 +184,9 @@ function Globalpre(){
                 <div>
                   <h4 className="text-xl font-bold mb-2">Business Address</h4>
                   <p className="text-slate-400 text-lg">
-                    Level 15, Creative Tech Plaza<br />
-                    100 Innovation Way, Hudson Yards<br />
-                    New York, NY 10001
+                    NITYASUNDARAM HOUSE <br />
+                    KHANDAGIRI, BHUBANESWAR ,
+                    INDIA 
                   </p>
                 </div>
               </div>
@@ -213,7 +198,7 @@ function Globalpre(){
                 <div>
                   <h4 className="text-xl font-bold mb-2">Working Hours</h4>
                   <p className="text-slate-400 text-lg">
-                    Mon — Fri: 09:00 - 18:00 (EST)<br />
+                    Mon — Fri: 09:00 - 21:00 <br />
                     Sat — Sun: Priority Support Only
                   </p>
                 </div>
@@ -226,7 +211,7 @@ function Globalpre(){
                 <div>
                   <h4 className="text-xl font-bold mb-2">Global Support</h4>
                   <p className="text-slate-400 text-lg">
-                    We manage projects across 5 continents.<br />
+                    We manage projects across 192 continents.<br />
                     Remote-first operations, global mindset.
                   </p>
                 </div>

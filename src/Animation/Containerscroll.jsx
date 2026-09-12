@@ -8,20 +8,20 @@ export function HeroScroll() {
       <ContainerScroll
         titleComponent={
           <>
-            <h1 className="text-4xl font-semibold text-black dark:text-white">
-              Unleash the power of <br />
-              <span className="text-4xl md:text-[6rem] font-bold mt-1 leading-none">
-                Scroll Animations
+            <h1 className=" md:text-4xl font-semibold text-black dark:text-white mb-0 md:mb-5">
+              Unleashing the power of technology to transform ideas into <br />
+              <span className="text-2xl md:text-4xl md:text-[4rem] font-bold mt-1 leading-none ">
+                impactful digital experiences.
               </span>
             </h1>
           </>
         }>
         <img
-          src={`/linear.webp`}
+          src={`/TechIMG/Dashbord_result1.webp`}
           alt="hero"
           height={720}
           width={1400}
-          className="mx-auto rounded-2xl object-cover h-full object-left-top"
+          className="mx-auto rounded-2xl object-cover  h-full object-left "
           draggable={false} />
       </ContainerScroll>
     </div>

@@ -8,16 +8,14 @@ export function SVGMask() {
       <MaskContainer
         revealText={
           <p
-            className="mx-auto  text-center text-4xl font-bold dark:text-slate-800 text-white">
-            The first rule of MRR Club is you do not talk about MRR Club. The
-            second rule of MRR Club is you DO NOT talk about MRR Club.
+            className="mx-auto  text-center md:text-4xl font-bold dark:text-slate-800 text-white">
+            We’ve created a collaborative platform where everyone can build their vision with us. From product improvement to idea exchange, we work closely with our partners to transform concepts into meaningful experiences.
           </p>
         }
-        className="h-[40rem] rounded-md border text-white dark:text-black">
-        Discover the power of{" "}
-        <span className="text-blue-500">Tailwind CSS v4</span> with native CSS
-        variables and container queries with
-        <span className="text-blue-500">advanced animations</span>.
+        className="h-[40rem]  rounded-md border text-white dark:text-black">
+        we don’t just deliver services—we build{" "}
+        <span className="text-red-600">relationships.</span> Every collaboration is designed to inspire progress and 
+        <span className="text-pink-600"> deliver real value.</span>.
       </MaskContainer>
     </div>
   );

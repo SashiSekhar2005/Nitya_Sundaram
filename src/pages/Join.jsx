@@ -2,8 +2,36 @@ import React from 'react';
 
 import { ArrowDown ,Users , Zap ,Sparkles , Briefcase, Heart, Lightbulb, Clock, Layers, TrendingUp ,ArrowRight  } from 'lucide-react';
 import { useState } from 'react';
+import { Sparkle } from '@/Animation/Sparkles';
+import { LayoutTextFlipDemo } from '@/Textanimation.jsx/Layout';
+import { Helmet } from "react-helmet-async";
+import Faqs from '@/Textanimation.jsx/Faqs'
 
 export default function Hero() {
+
+  const faqs = [
+    {
+      q: "Why should I join Nitya Sundaram Productions?",
+      a: "Joining Nitya Sundaram Production means becoming part of a purpose-driven team where growth, creativity, and innovation thrive. We believe in nurturing talent, providing real-world experience, and empowering individuals to sharpen their skills through meaningful projects."
+    },
+    {
+      q: "What kind of people are you looking for?",
+      a: "We are looking for passionate, curious, and growth-driven individuals who believe in purpose-driven work. At Nitya Sundaram Production, we value people who are creative thinkers, problem solvers, and self-motivated learners.We appreciate team players who take ownership of their responsibilities, adapt to new challenges, and are eager to improve their skills continuously. Whether you are a designer, developer, writer, or strategist, if you are committed to excellence, innovation, and meaningful impact—you belong here."
+    },
+    {
+      q: "Do you offer internships?",
+      a: "Yes, we do. At Nitya Sundaram Productions, we offer internship opportunities for passionate learners who want real-world experience. Our internships are designed to help you develop practical skills, work on live projects, and learn from industry professionals."
+    },
+    {
+      q: "Do you offer part-time and freelance opportunities?",
+      a: "Yes, we do. At Nitya Sundaram Production, we welcome part-time professionals and freelancers who are passionate about their craft. We believe great ideas and talent can come from anywhere, and flexible collaboration helps us grow stronger.Whether you’re a designer, developer, writer, marketer, or strategist, we offer opportunities to work on meaningful projects, gain experience, and grow with our vision—while maintaining your flexibility. If you’re skilled, committed, and purpose-driven, we’d love to collaborate with you."
+    },
+    {
+      q: "What is your work culture like??",
+      a: "Our work culture is built on trust, creativity, and continuous growth. At Nitya Sundaram Production, we encourage open communication, respect diverse ideas, and empower every team member to take ownership of their work."
+    },
+    
+  ];
 
     const ROLES_DATA = {
   DESIGN: {
@@ -13,33 +41,9 @@ export default function Hero() {
       {
         title: "Graphic Designer",
         description:
-          "Craft compelling visual narratives for digital and print media, ensuring brand consistency across all touchpoints.",
+          "As a Graphic Designer at Nitya Sundaram Production, you will be responsible for creating visually compelling designs that define brand identities and enhance user experiences. You will work on UI/UX projects, logo creation, and complete brand systems that communicate purpose and professionalism. This role demands creativity, attention to detail, and a strong understanding of visual storytelling. You will collaborate closely with developers and strategists to ensure every design is functional, elegant, and impactful. Your work will shape how brands are perceived and experienced.",
       },
-      {
-        title: "Motion Graphics Designer",
-        description:
-          "Bring static elements to life using high-end animation techniques to enhance storytelling in video productions.",
-      },
-      {
-        title: "UI/UX Designer",
-        description:
-          "Design intuitive, user-centric interfaces for our digital platforms, focusing on seamless journeys and aesthetic brilliance.",
-      },
-      {
-        title: "Video Editor",
-        description:
-          "Assemble raw footage into cinematic masterpieces, mastering pacing, color grading, and sound design integration.",
-      },
-      {
-        title: "Cinematography Assistant",
-        description:
-          "Support the Director of Photography in lighting, camera operation, and set composition to capture the perfect shot.",
-      },
-      {
-        title: "Visual Branding Designer",
-        description:
-          "Develop comprehensive identity systems, from logos to typography, that define the visual essence of our projects.",
-      },
+      
     ],
   },
 
@@ -48,30 +52,12 @@ export default function Hero() {
       "Management is the backbone of creativity. It provides the structure that allows art to flourish without chaos.",
     roles: [
       {
-        title: "Project Manager",
+        title: "Business Manager",
+        sub:"(UI/UX, Photoshop, Illustrator, Brand Logos)",
         description:
-          "Oversee project lifecycles from conception to delivery, managing timelines, resources, and stakeholder expectations with precision.",
+          "As a Business Manager, you will play a key leadership role in managing product workflows, HR operations, and strategic planning. You will oversee team coordination, performance tracking, and long-term business growth initiatives. This position requires strong decision-making skills, communication abilities, and a vision for scaling the organization. You will be responsible for setting future goals, optimizing internal processes, and ensuring smooth project execution. Your leadership will directly influence the company’s direction and success.",
       },
-      {
-        title: "Production Coordinator",
-        description:
-          "Handle the logistical heartbeat of shoots and projects, ensuring equipment, crew, and schedules align perfectly.",
-      },
-      {
-        title: "Operations Manager",
-        description:
-          "Optimize internal workflows, streamline processes, and ensure the company runs like a well-oiled machine.",
-      },
-      {
-        title: "Talent & Artist Manager",
-        description:
-          "Scout, onboard, and nurture creative talent, acting as the bridge between artists and production requirements.",
-      },
-      {
-        title: "Client Relationship Manager",
-        description:
-          "Build and maintain long-term partnerships with clients, ensuring their vision is understood and exceeded.",
-      },
+      
     ],
   },
 
@@ -80,30 +66,11 @@ export default function Hero() {
       "Technology is the canvas of the modern age. We leverage code to build scalable, high-performance digital experiences.",
     roles: [
       {
-        title: "Frontend Developer",
-        description:
-          "Build responsive, high-fidelity web interfaces using React and Tailwind CSS, focusing on performance and micro-interactions.",
-      },
-      {
-        title: "Backend Developer",
-        description:
-          "Architect robust server-side logic, API integrations, and database management systems to power our applications.",
-      },
-      {
         title: "Full Stack Developer",
         description:
-          "Bridge the gap between client-side beauty and server-side stability, maintaining the holistic health of our digital products.",
+          "As a Full Stack Developer, you will build, optimize, and maintain high-performance digital systems. You will work on both frontend and backend development, integrating APIs, databases, and cloud services. This role requires strong technical expertise, problem-solving ability, and a passion for innovation. You will collaborate with designers and strategists to transform concepts into functional platforms. Your work will power scalable, secure, and future-ready solutions.",
       },
-      {
-        title: "Media & Broadcast Technician",
-        description:
-          "Manage live stream setups, encoding hardware, and broadcast workflows for real-time production excellence.",
-      },
-      {
-        title: "Website & Platform Maintainer",
-        description:
-          "Ensure zero downtime, regular updates, and security compliance across all digital properties.",
-      },
+      
     ],
   },
 
@@ -112,30 +79,16 @@ export default function Hero() {
       "Marketing is how we connect our heart to the world. It is the strategic storytelling that builds community and drives growth.",
     roles: [
       {
-        title: "Digital Marketing Executive",
-        description:
-          "Execute data-driven campaigns across digital channels to increase brand awareness and conversion.",
-      },
-      {
         title: "Social Media Manager",
         description:
-          "Curate and manage our social presence, fostering a vibrant community and engaging directly with our audience.",
+          "As a Social Media Manager, you will manage and grow our digital presence across platforms. You will plan content calendars, create campaigns, engage with communities, and analyze performance metrics. This role requires trend awareness, creative thinking, and strategic planning. You will help build strong brand relationships and drive meaningful engagement through consistent storytelling.",
       },
       {
-        title: "Content Strategist",
+        title: "Content Writer",
         description:
-          "Plan and oversee the content calendar, ensuring every piece of content aligns with our long-term narrative goals.",
+          "As a Content Writer, you will craft compelling stories that reflect our brand voice and values. You will create website content, marketing copy, blogs, and campaign material that engages audiences and builds trust. This role demands creativity, research skills, and an understanding of digital branding. Your words will shape how people connect with our vision and services.",
       },
-      {
-        title: "Brand & PR Executive",
-        description:
-          "Manage public image, press relations, and strategic partnerships to elevate the company's industry standing.",
-      },
-      {
-        title: "Growth & Performance Marketer",
-        description:
-          "Analyze metrics, optimize funnels, and implement growth hacking strategies to scale the user base.",
-      },
+      
     ],
   },
 };
@@ -147,35 +100,42 @@ const activeData = ROLES_DATA[activeCategory];
 
   return (
     <>
-    <section className="relative min-h-[90vh] flex flex-col justify-center items-center px-6 lg:px-20 py-20 overflow-hidden">
+    <Helmet>
+          
+                <title>JOIN US | NITYASUNDARAM PRODUCTIONS</title>
+        
+                <meta
+                  name="description"
+                  content="Nityasundaram Productions is a professional tech agency specializing in Fullstack apps, websites, Digital Marketing , UI/UX design, SEO optimization, and custom software solutions."
+                />
+                <meta
+                  name="keywords"
+                  content="Nityasundaram Productions, Nityasundaram , React development agency, tech agency India, web development company, SEO services, UI UX design, React apps, software development , Digital Marketing ,web development Bhubhaneswar  "
+                />
+                <meta name="author" content="Nityasundaram Productions" />
+                <meta name="robots" content="index, follow"></meta>
+              </Helmet>
+    <Sparkle />
+    
+    <section className="relative  flex flex-col justify-center  px-6 lg:px-20 py-10 overflow-hidden">
       {/* Background Ambience */}
-      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-slate-800/30 via-slate-950 to-slate-950 -z-10"></div>
+      <h1 className='text-xl md:text-3xl font-bold md:text-center'>Join Us</h1>
+      <h1 className='font-semibold md:text-2xl md:text-center'>Build the Future with Us</h1>
+     <p className="text-sm font-medium md:text-2xl text-slate-600  max-w-3xl mx-auto text-justify md:text-center">
+         At Nitya Sundaram Production (NSP), we are always searching for smart, passionate, and skilled individuals who want to grow beyond limits. We believe true talent is not just about current skills—it’s about mindset, curiosity, and the hunger to evolve. While we are a growing organization, our vision is limitless. Every team member here gains hands-on experience, exposure to real-world projects, and opportunities to sharpen their expertise through modern tools and AI-powered workflows.
+        </p>
+        <p className="text-sm font-medium md:text-2xl text-slate-600  max-w-3xl mx-auto text-justify md:text-center">
+         We don’t just hire for roles—we invest in people. If you are driven to improve, challenge yourself, and fulfill meaningful goals, you belong here.
+        </p>
       
-      <div className="max-w-4xl text-center space-y-8 animate-fade-in-up">
-        <h2 className="text-gold-500 font-bold tracking-[0.2em] text-sm uppercase mb-4">
-          Established 2024
-        </h2>
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-Black leading-tight">
-          Nitya Sundaram Production
-        </h1>
-        <p className="text-2xl md:text-3xl font-light text-slate-300 tracking-wide font-serif italic">
-          Where Vision Meets Discipline
-        </p>
-        
-        <div className="w-24 h-1 bg-gold-600 mx-auto my-8"></div>
-        
-        <p className="text-lg md:text-xl text-slate-400 leading-relaxed max-w-3xl mx-auto text-justify md:text-center">
-          Nitya Sundaram is not merely a name; it is a philosophy of creation built on the relentless pursuit of excellence. Founded by Nitya Sundaram, this production house stands as a testament to the power of a disciplined creative mindset. Nitya envisions a world where storytelling transcends the medium, where every frame, every line of code, and every strategic decision is infused with deep intentionality. His passion for production is rooted in an unwavering commitment to originality—rejecting the mundane to craft experiences that linger in the psyche. This is a space for the visionary, the architect of dreams who understands that true innovation is born from the marriage of unbridled imagination and rigorous structural growth. Here, we do not just produce content we engineer legacies.
-        </p>
-      </div>
 
       <div className="absolute bottom-10 animate-bounce text-slate-500">
-        <ArrowDown size={32} />
+        
       </div>
     </section>
 
 
-     <section className="py-24 bg-slate-900/50">
+     <section className="py-24 bg-black">
       <div className="container mx-auto px-6 lg:px-16">
         
         {/* Join Section */}
@@ -188,14 +148,14 @@ const activeData = ROLES_DATA[activeCategory];
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-white mb-6">
               Join the Vision
             </h2>
-            <p className="text-lg text-slate-300 leading-loose text-justify">
-              Stepping into Nitya Sundaram Production is more than accepting a job offer; it is an invitation to join a movement that challenges the status quo. We are building a sanctuary for those who refuse to settle for mediocrity. Whether you are a beginner with raw talent or a seasoned professional seeking a new horizon, this is your platform for exponential growth. You will be exposed to the intricate realities of high-end production, cutting-edge branding, and next-generation technology. We offer a community-driven environment where your contribution shapes the future. Together, we are building something meaningful—a collective masterpiece where your personal ambition fuels our shared success.
+            <p className="text-lg text-slate-300 md:leading-loose text-justify">
+              We are building something bigger than a company—we are building a legacy. At NSP, you become part of a purpose-driven journey where innovation meets impact. Your ideas matter. Your growth matters. Your contribution shapes the future.
             </p>
           </div>
           <div className="md:col-span-5 relative">
             <div className="aspect-[3/4] rounded-sm overflow-hidden border border-white/10 shadow-2xl shadow-gold-900/10">
               <img 
-                src="https://picsum.photos/600/800?grayscale&blur=1" 
+                src="https://plus.unsplash.com/premium_photo-1661573729122-6619f62ef0ea?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzN8fGNvcnBvcmF0ZSUyMG9mZmljZXxlbnwwfDB8MHx8fDA%3D" 
                 alt="Creative Collaboration" 
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
@@ -211,7 +171,7 @@ const activeData = ROLES_DATA[activeCategory];
           <div className="md:col-span-5 order-2 md:order-1 relative">
              <div className="aspect-video rounded-sm overflow-hidden border border-white/10 shadow-2xl">
               <img 
-                src="https://picsum.photos/800/450?grayscale" 
+                src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGNvcnBvcmF0ZSUyMG9mZmljZXxlbnwwfDB8MHx8fDA%3D" 
                 alt="Team Brainstorming" 
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
@@ -227,8 +187,8 @@ const activeData = ROLES_DATA[activeCategory];
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-white mb-6">
               Life at NSP
             </h2>
-             <p className="text-lg text-slate-300 leading-loose text-justify">
-              Daily life at Nitya Sundaram Production is a vibrant tapestry of energy, collaboration, and relentless curiosity. Our days often begin with creative brainstorming sessions where hierarchy dissolves, and the best idea wins. We believe in a 'learning-by-doing' culture; you won't just watch from the sidelines—you will get your hands dirty with real-world projects from day one. Departments intersect fluidly; a developer might sit with a cinematographer to understand light, and a marketer might brainstorm with a UI designer on user psychology. We foster an atmosphere of freedom to experiment, backed by supportive leadership that acts as mentorship. It is warm, youthful, energetic, and unapologetically professional.
+             <p className="text-lg text-slate-300 md:leading-loose text-justify">
+              We currently operate virtually, but our work culture is deeply connected. Collaboration, respect, creativity, and freedom define how we work. Distance never limits innovation here. We celebrate ideas, encourage ownership, and support each other’s growth every day.
             </p>
           </div>
         </div>
@@ -246,41 +206,56 @@ const activeData = ROLES_DATA[activeCategory];
       <div className="container mx-auto px-6 lg:px-16">
         
         {/* Culture */}
-        <div className="max-w-4xl mx-auto text-center mb-24">
+        <div className="w-full mx-auto text-center mb-24">
           <h2 className="text-4xl md:text-5xl font-serif font-bold  mb-8">
             Our Work Culture
           </h2>
-           <p className="text-lg md:text-xl text-slate-400 leading-relaxed font-light">
-            Our culture is the bedrock of our success. We prioritize open communication and radical transparency, ensuring that every team member feels heard and valued. We hold a deep respect for creativity and individuality, yet we understand that true art requires the scaffolding of discipline. Deadlines are sacred, and accountability is our currency. We champion an inclusive mindset where equal opportunity is not just a policy but a practice. We maintain a delicate balance between the chaotic spark of creativity and the polished execution of professionalism. At Nitya Sundaram Production, feedback is a gift, and continuous improvement is our daily ritual."
+           <div className='flex flex-col md:flex-row gap-5'>
+            <p className="md:w-6/10 text-xs md:text-xl text-left text-black leading-relaxed font-medium">
+            At Nitya Sundaram Production, our work culture is built on trust, creativity, and collaboration. We encourage open communication, respect diverse perspectives, and celebrate innovative thinking. Every team member is empowered to take ownership of their work while continuously learning and growing. Even as a virtual team, we stay closely connected through shared goals, regular collaboration, and a strong sense of purpose. We believe a positive culture fuels great ideas, and great ideas create extraordinary results.
           </p>
+          <ul className="text-left text-[15px] font-bold justify-center md:text-2xl ">
+              <li className='py-1'>✅Open and honest communication</li>
+              <li className='py-1'>✅Creative freedom to explore ideas</li>
+              <li className='py-1'>✅Continuous learning & mentorship</li>
+              <li className='py-1'>✅Respect for every individual</li>
+              <li className='py-1'>✅Performance-driven environment</li>
+              <li className='py-1'>✅Purpose-first mindset</li>
+              <li className='py-1'>✅Growth-oriented leadership</li>
+            </ul>
+           </div>
         </div>
 
         {/* Skills Wrapper */}
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
+        <div className="gap-16 items-start">
           <div>
             <h2 className="text-3xl font-serif font-bold  mb-6 border-l-4 border-gold-500 pl-4">
               Skills We Value
             </h2>
-            <p className="text-lg text-slate-300 leading-loose text-justify">
-              We look beyond the resume to the core of the creator. We value creative thinking and originality—the ability to see what others miss. Strong communication skills are non-negotiable, as they are the bridge between an idea and its execution. We seek individuals with an insatiable technical curiosity and a profound learning mindset; the industry evolves, and so must you. Time management and responsibility are the hallmarks of our team; we trust you to own your craft. In our fast-paced environment, adaptability is your greatest asset. Above all, we value team collaboration and leadership potential—we are looking for future leaders who lift others as they climb."
-            </p>
+            <div className='flex flex-col md:flex-row gap-5'>
+            <p className="md:w-6/10 text-xs md:text-xl text-left text-black leading-relaxed font-medium">
+            We value skills that go beyond technical ability. Creative thinking, problem-solving, adaptability, and accountability define our team. We look for individuals who are curious, driven, and eager to improve. Whether creative or technical, we admire those who take initiative, embrace challenges, and contribute with passion. At NSP, growth mindset matters more than perfection—we invest in people who are ready to evolve and build meaningful impact.
+          </p>
+          <ul className="text-left text-[15px] font-bold justify-center md:text-2xl ">
+              <li>✅Creative and strategic thinking</li>
+              <li>✅Strong problem-solving ability</li>
+              <li>✅Technical expertise</li>
+              <li>✅Adaptability to new tools & trends</li>
+              <li>✅Ownership and responsibility</li>
+              <li>✅Collaboration & teamwork</li>
+              <li>✅Passion for learning</li>
+            </ul>
+           </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-            <SkillCard icon={<Lightbulb size={32} />} title="Originality" />
-            <SkillCard icon={<Briefcase size={32} />} title="Professionalism" />
-            <SkillCard icon={<Layers size={32} />} title="Tech Curiosity" />
-            <SkillCard icon={<Clock size={32} />} title="Responsibility" />
-            <SkillCard icon={<Heart size={32} />} title="Passion" />
-            <SkillCard icon={<TrendingUp size={32} />} title="Growth" />
-          </div>
+          
         </div>
 
       </div>
     </section>
 
 
-    <section className="py-24 bg-slate-900">
+    <section className="py-24 bg-black">
       <div className="container mx-auto px-6 lg:px-16">
         {/* Heading */}
         <div className="text-center mb-16">
@@ -305,7 +280,7 @@ const activeData = ROLES_DATA[activeCategory];
               onClick={() => setActiveCategory(category)}
               className={`px-6 py-3 text-sm font-bold uppercase tracking-wider border transition-all duration-300 ${
                 activeCategory === category
-                  ? 'bg-gold-500 text-slate-950 border-gold-500 shadow-lg shadow-gold-500/20'
+                  ? 'bg-gold-500  text-white border-gold-500 shadow-lg shadow-gold-500/20'
                   : 'bg-transparent text-slate-400 border-slate-700 hover:border-gold-500/50 hover:text-gold-500'
               }`}
             >
@@ -315,7 +290,7 @@ const activeData = ROLES_DATA[activeCategory];
         </div>
 
         {/* Content Area */}
-        <div className="max-w-5xl mx-auto bg-slate-950 p-8 md:p-12 border border-white/5 rounded-sm shadow-2xl min-h-[500px]">
+        <div className="max-w-5xl mx-auto bg-slate-950 p-2 md:p-12 border border-white/5 rounded-sm shadow-2xl min-h-[500px]">
           <div className="mb-10 text-center md:text-left">
             <h3 className="text-3xl font-serif text-white mb-4">
               {activeCategory} Roles
@@ -341,25 +316,28 @@ const activeData = ROLES_DATA[activeCategory];
                       <h4 className="text-xl font-bold text-slate-100 group-hover:text-gold-400 transition-colors">
                         {role.title}
                       </h4>
-                      <p className="text-slate-400 mt-2 text-sm md:text-base leading-relaxed max-w-2xl">
+                      <p className="text-white mt-2 text-sm md:text-base leading-relaxed max-w-2xl">
                         {role.description}
                       </p>
                     </div>
 
-                    <a
-                      href="#apply"
-                      className="opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity flex items-center text-gold-500 text-sm font-bold uppercase tracking-wider whitespace-nowrap"
-                    >
-                      Apply <ArrowRight size={16} className="ml-2" />
-                    </a>
+                    
                   </div>
+
                 </div>
               ))
             )}
+             
           </div>
         </div>
       </div>
     </section>
+    <a
+                      href="https://docs.google.com/forms/d/1Vc48Cf0ipKTgNH-Bja5qsFKb2DR5C195VrToF31bEAc/edit#responses"
+                      className=" text-white bg-black  justify-center  flex items-center text-gold-500 text-lg md:textxl font-bold "
+                    >
+                      If you’re interested, click here.<ArrowRight size={16} className="ml-2" /></a>
+    <Faqs faqs={faqs} />
     </>
   );
 };

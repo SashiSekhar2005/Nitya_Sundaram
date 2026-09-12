@@ -1,8 +1,43 @@
 import React from "react";
-import { Quote , } from "lucide-react";
+import { Quote ,GraduationCap , HeartPulse , ShoppingBag} from "lucide-react";
 
 const Industrieselement = () => {
   const INDUSTRIES = [
+    {
+      id: "startups",
+      name: "Startups & SaaS Products",
+      iconName: "GraduationCap",
+      accentColor: "blue",
+      overview:
+        "Digital-first businesses need infrastructure that scales with growth. We help startups and SaaS companies build robust platforms that support rapid user acquisition, seamless onboarding, and sustainable growth from MVP to enterprise scale.",
+      solutions: [
+        {
+          title: "MVP Development & Validation",
+          description:
+            "Rapid prototyping and iterative development to test market fit with real users quickly and cost-effectively.",
+        },
+        {
+          title: "Multi-Tenant SaaS Architecture",
+          description:
+            "Scalable cloud infrastructure with tenant isolation, custom branding, and flexible subscription management.",
+        },
+        {
+          title: "API & Integration Platform",
+          description:
+            "RESTful APIs and webhook systems that enable seamless third-party integrations and ecosystem building.",
+        },
+        {
+          title: "Analytics & Insights Dashboard",
+          description:
+            "Real-time metrics tracking for user behavior, product usage, conversion funnels, and business KPIs.",
+        },
+        {
+          title: "Automated Billing & Subscription",
+          description:
+            "Flexible pricing models with automated invoicing, payment processing, and revenue recognition systems.",
+        },
+      ],
+    },
     {
       id: "education",
       name: "Education",
@@ -215,7 +250,7 @@ const Industrieselement = () => {
     },
     {
       id: "hospitality",
-      name: "Hospitality & Tourism",
+      name: "Travel & Tourism",
       iconName: "Hotel",
       accentColor: "indigo",
       overview:
@@ -319,6 +354,41 @@ const Industrieselement = () => {
       ],
     },
     {
+      id: "ticket",
+      name: "Ticket Booking Platform",
+      iconName: "PlayCircle",
+      accentColor: "purple",
+      overview:
+        "eamless ticketing experiences drive attendance and revenue. We help event organizers, venues, and entertainment providers build powerful booking platforms that handle high-volume sales, ensure secure transactions, and create memorable experiences from purchase to entry.",
+      solutions: [
+        {
+          title: "Multi-Event Ticketing Engine",
+          description:
+            "Comprehensive booking system supporting concerts, sports, theater, and festivals with flexible seating maps and pricing tiers.",
+        },
+        {
+          title: "Dynamic Pricing & Inventory",
+          description:
+            "Real-time seat availability with demand-based pricing algorithms, early bird discounts, and group booking management.",
+        },
+        {
+          title: "Secure Payment Gateway",
+          description:
+            "PCI-compliant payment processing with multiple payment methods, split payments, and instant refund capabilities.",
+        },
+        {
+          title: "Digital Ticket & QR Validation",
+          description:
+            "Mobile-first e-tickets with secure QR codes, contactless entry scanning, and fraud prevention mechanisms.",
+        },
+        {
+          title: "Customer Portal & Management",
+          description:
+            "Self-service dashboards for ticket transfers, upgrades, cancellations, and personalized event recommendations.",
+        },
+      ],
+    },
+    {
       id: "media",
       name: "Media & Entertainment",
       iconName: "PlayCircle",
@@ -353,6 +423,10 @@ const Industrieselement = () => {
         },
       ],
     },
+     
+     
+      
+    
   ];
 
   const colorVariants = {
@@ -391,14 +465,9 @@ const Industrieselement = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {INDUSTRIES.map((industry) => (
-              <div className="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all group flex flex-col h-full">
-                <div
-                  className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 transition-colors duration-300 ${
-                    colorVariants[industry.accentColor]
-                  }`}
-                >
-                  
-                </div>
+              
+              <div className="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all group flex flex-col  h-full">
+                
 
                 <h3 className="text-2xl font-bold text-slate-900 mb-4 group-hover:text-blue-600 transition-colors">
                   {industry.name}
@@ -407,7 +476,7 @@ const Industrieselement = () => {
                   {industry.overview}
                 </p>
 
-                <div className="mt-auto">
+                <div className="mt-0 ">
                   <h4 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">
                     Core Solutions
                   </h4>

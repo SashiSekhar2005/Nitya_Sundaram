@@ -27,15 +27,15 @@ function Serviceelement() {
   return (
     <>
     <section className="py-6 bg-black  ">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="container mx-auto px-1 md:px-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-8">
           {features.map((feature, idx) => (
-            <div key={idx} className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+            <div key={idx} className="bg-white p-4 md:p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
               <div className="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-6">
                 {feature.icon}
               </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-3">{feature.title}</h3>
-              <p className="text-slate-500 leading-relaxed text-sm">{feature.description}</p>
+              <h3 className="md:text-xl font-bold text-slate-900 mb-3">{feature.title}</h3>
+              <p className="text-slate-500 leading-relaxed text-xs md:text-sm">{feature.description}</p>
             </div>
           ))}
         </div>

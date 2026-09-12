@@ -59,11 +59,11 @@ export const MaskContainer = ({
           onMouseLeave={() => {
             setIsHovered(false);
           }}
-          className="relative z-20 mx-auto max-w-4xl text-center text-4xl font-bold text-black">
+          className="relative z-20 mx-auto max-w-4xl text-center text-xl md:text-4xl font-bold text-black">
           {children}
         </div>
       </motion.div>
-      <div className="flex h-full w-full items-center justify-center text-black">
+      <div className="flex h-full w-full items-center justify-center text-blue-700">
         {revealText}
       </div>
     </motion.div>
