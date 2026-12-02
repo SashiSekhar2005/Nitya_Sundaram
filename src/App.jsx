@@ -18,6 +18,7 @@ import SoftwareDevelpoment from "./ServiceDataPages/Software.jsx";
 import CloudDevelopment from "./ServiceDataPages/Cloud_dev.jsx";
 
 import DigitalMarketing from "./ServiceDataPages/Digital_growth.jsx";
+import Work from "./pages/Work.jsx";
 
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/work" element={<Work />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
         <Route path="/industries" element={<Industries />} />
@@ -56,6 +58,7 @@ function App() {
           />
           
         </Route>
+        <Route path="*" element={<Home />} />
       </Routes>
       <Footer />
     </>

@@ -57,24 +57,24 @@ export const InfiniteMovingCards = ({
     <div
       ref={containerRef}
       className={cn(
-        "scroller relative z-20 max-w-7xl rounded-2xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]",
+        "scroller relative z-20 max-w-7xl rounded-2xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]",
         className
       )}>
         
       <ul
         ref={scrollerRef}
         className={cn(
-          "flex w-max min-w-full shrink-0 flex-nowrap gap-4 py-4",
+          "flex w-max min-w-full shrink-0 flex-nowrap gap-4 py-6",
           start && "animate-scroll",
           pauseOnHover && "hover:[animation-play-state:paused]"
         )}>
           
         {items.map((item, idx) => (
           <li
-            className="flex flex-col items-center justify-center  w-[160px] shrink-0 rounded-xl border border-b-0 border-zinc-200 bg-[linear-gradient(180deg,#fafafa,#f5f5f5)] px-6 py-6 md:w-[250px] h-40 dark:border-zinc-700 dark:bg-[linear-gradient(180deg,#27272a,#18181b)]"
-            key={item.name}>
-            <div >{item.link}</div>
-            <div className="font-bold text-xs md:text-xl mt-2" >{item.title}</div>
+            className="group relative flex flex-col items-center justify-center w-[125px] md:w-[165px] h-24 md:h-28 shrink-0 rounded-2xl border border-white/90 ring-1 ring-brand-earth/15 bg-white/80 backdrop-blur-xl px-4 py-3 shadow-[0_6px_20px_rgba(15,76,92,0.06)] hover:scale-110 hover:-translate-y-1.5 hover:z-30 hover:bg-gradient-to-br hover:from-amber-50 hover:via-white hover:to-teal-50 hover:ring-2 hover:ring-brand-gold hover:shadow-[0_18px_38px_rgba(229,169,60,0.28)] transition-all duration-300 ease-out cursor-pointer"
+            key={item.title || idx}>
+            <div className="flex items-center justify-center transition-transform duration-300 group-hover:scale-110">{item.link}</div>
+            <div className="font-bold text-[11px] md:text-xs text-brand-teal group-hover:text-brand-earth mt-1.5 tracking-wide transition-colors">{item.title}</div>
           </li>
         ))}
       </ul>

@@ -1,18 +1,17 @@
 import React from 'react';
-import { Film, Sparkles, Mail, Phone, MapPin, Instagram, Twitter, Linkedin, Youtube } from 'lucide-react';
-
+import { Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router';
+
+const GOOGLE_MAPS_URL =
+  'https://www.google.com/maps/@21.2933127,86.6873629,38a,75y,330.04h,91.17t/data=!3m7!1e1!3m5!1smSUdYdOe2X91mnV_2Qea5Q!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1.1702891748346076%26panoid%3DmSUdYdOe2X91mnV_2Qea5Q%26yaw%3D330.0374240120974!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D';
 
 export default function Footer() {
   const footerLinks = {
-    about: {
-      title: "About",
-      content: "Nitya Sundaram Production crafts innovative digital solutions that captivate audiences. We blend artistry with cutting-edge technology to bring your vision to life through compelling visual storytelling and strategic growth."
-    },
     quickLinks: {
       title: "Quick Links",
       links: [
         { title: "Home", link: "/" },
+        { title: "Work", link: "/work" },
         { title: "About", link: "/about" },
         { title: "Services", link: "/services" },
         { title: "Industries", link: "/industries" },
@@ -27,10 +26,9 @@ export default function Footer() {
         { title: "AI & ML", link: "/services/ai&ml" },
         { title: "Website Development", link: "/services/websitedevelopment" },
         { title: "Software Development", link: "/services/softwaredevelpoment" },
-        { title: "APP Development", link: "/services/appdevelopment" },
+        { title: "App Development", link: "/services/appdevelopment" },
         { title: "Digital Marketing", link: "/services/digitalmarketing" },
         { title: "Cloud & DevOps", link: "/services/cloud&webhosting" },
-        
       ]
     },
     industries: {
@@ -51,66 +49,86 @@ export default function Footer() {
   };
 
   return (
-    <div className=" bg-gradient-to-br from-slate-50 via-purple-50 to-pink-50 flex items-end">
-      <footer className="w-full bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white relative overflow-hidden">
-        {/* Animated background elements */}
-        <div className="absolute inset-0 overflow-hidden opacity-20">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-pink-500 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '0.7s' }}></div>
-          <div className="absolute top-1/2 left-1/2 w-60 h-60 bg-blue-500 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-        </div>
+    <footer className="w-full bg-[#06060b] text-slate-300 border-t border-white/10 relative overflow-hidden">
+      {/* Subtle top glow */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_0%,rgba(168,85,247,0.12),transparent_70%)]" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 lg:py-20">
-          {/* Brand Section */}
-          <div className="mb-16 text-center">
-            <div className="inline-flex items-center gap-3 mb-4">
-              
-              <h2 className="text-4xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
-                Nitya Sundaram Productions
-              </h2>
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-8 sm:pt-14 lg:pt-16 lg:pb-10">
+        {/* Main Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8">
+          {/* Brand & Direct Contact */}
+          <div className="lg:col-span-4 space-y-5 lg:pr-6">
+            <Link to="/" className="inline-flex items-center gap-3 group">
+              <img
+                src="/TechIMG/Realistic Nature Logo_result2.webp"
+                alt="Nitya Sundaram Productions"
+                loading="lazy"
+                className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-white p-1 object-contain shadow-sm shrink-0 transition-transform duration-200 group-hover:scale-105"
+              />
+              <div>
+                <h2 className="text-base sm:text-lg font-bold tracking-tight text-white group-hover:text-purple-300 transition-colors">
+                  Nitya Sundaram Productions
+                </h2>
+                <p className="text-xs font-medium text-slate-400">
+                  Crafting Visual Stories That Inspire
+                </p>
+              </div>
+            </Link>
+
+            <div className="space-y-3 text-[13px] sm:text-sm">
+              <a
+                href="mailto:info@nityasundaramproduction.com"
+                className="group flex items-center gap-3 text-slate-400 hover:text-purple-300 transition-colors duration-200 min-w-0"
+              >
+                <Mail className="w-4 h-4 shrink-0 text-purple-400/80 group-hover:text-purple-300 transition-colors" />
+                <span className="break-all sm:truncate">info@nityasundaramproduction.com</span>
+              </a>
+
+              <a
+                href="tel:+918637200635"
+                className="group flex items-center gap-3 text-slate-400 hover:text-purple-300 transition-colors duration-200"
+              >
+                <Phone className="w-4 h-4 shrink-0 text-purple-400/80 group-hover:text-purple-300 transition-colors" />
+                <span>+91 8637200635</span>
+              </a>
+
+              <a
+                href={GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-3 text-slate-400 hover:text-purple-300 transition-colors duration-200"
+              >
+                <MapPin className="w-4 h-4 shrink-0 text-purple-400/80 group-hover:text-purple-300 transition-colors" />
+                <span>Above Axis Bank, Soro, Balasore</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              </a>
             </div>
-            <p className="text-slate-400 max-w-2xl mx-auto text-lg">
-              Crafting Visual Stories That Inspire
-            </p>
+
+            <Link
+              to="/contact"
+              className="group inline-flex w-full sm:w-fit items-center justify-center gap-2 rounded-full bg-white/5 border border-white/15 px-5 py-2.5 sm:py-2 text-xs font-semibold tracking-wide text-white hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-500 hover:border-transparent transition-all duration-200"
+            >
+              <span>Start a Conversation</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           </div>
 
-          {/* Links Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-            {/* About Section */}
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-6">
-                {footerLinks.about.title}
-              </h3>
-              <p className="text-slate-300 leading-relaxed text-sm">
-                {footerLinks.about.content}
-              </p>
-              <div className="flex gap-4 pt-4 hidden">
-                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-500 flex items-center justify-center transition-all duration-300 hover:scale-110">
-                  <Instagram className="w-5 h-5" />
-                </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-500 flex items-center justify-center transition-all duration-300 hover:scale-110">
-                  <Twitter className="w-5 h-5" />
-                </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-500 flex items-center justify-center transition-all duration-300 hover:scale-110">
-                  <Linkedin className="w-5 h-5" />
-                </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-500 flex items-center justify-center transition-all duration-300 hover:scale-110">
-                  <Youtube className="w-5 h-5" />
-                </a>
-              </div>
-            </div>
-
+          {/* Quick Links & Services: side-by-side 2-column grid on mobile/tablet */}
+          <div className="lg:col-span-4 grid grid-cols-2 gap-6 sm:gap-8 pt-6 border-t border-white/10 lg:pt-0 lg:border-t-0">
             {/* Quick Links */}
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-6">
+            <div className="space-y-3.5 sm:space-y-4">
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-white/90">
                 {footerLinks.quickLinks.title}
               </h3>
-              <ul className="space-y-3">
-                {footerLinks.quickLinks.links.map((item,idx) => (
-                  <li key={idx} >
-                    <Link to={item.link} className="text-slate-300 hover:text-pink-400 transition-colors duration-300 text-sm flex items-center gap-2 group">
-                      <span className="w-0 h-0.5 bg-pink-400 group-hover:w-4 transition-all duration-300"></span>
-                      {item.title}
+              <ul className="space-y-2.5">
+                {footerLinks.quickLinks.links.map((item, idx) => (
+                  <li key={idx}>
+                    <Link
+                      to={item.link}
+                      className="group inline-flex items-center gap-0 hover:gap-2 text-[13px] sm:text-sm text-slate-400 hover:text-purple-300 transition-all duration-200"
+                    >
+                      <span className="w-0 h-0.5 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 group-hover:w-2.5 transition-all duration-200" />
+                      <span>{item.title}</span>
                     </Link>
                   </li>
                 ))}
@@ -118,33 +136,19 @@ export default function Footer() {
             </div>
 
             {/* Services */}
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-6">
+            <div className="space-y-3.5 sm:space-y-4">
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-white/90">
                 {footerLinks.services.title}
               </h3>
-              <ul className="space-y-3">
+              <ul className="space-y-2.5">
                 {footerLinks.services.links.map((item, index) => (
                   <li key={index}>
-                    <Link to={item.link} className="text-slate-300 hover:text-pink-400 transition-colors duration-300 text-sm flex items-center gap-2 group">
-                      <span className="w-0 h-0.5 bg-pink-400 group-hover:w-4 transition-all duration-300"></span>
-                      {item.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Industries */}
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-6">
-                {footerLinks.industries.title}
-              </h3>
-              <ul className="space-y-3">
-                {footerLinks.industries.links.map((item, index) => (
-                  <li key={index}>
-                    <Link to={item.link} className="text-slate-300 hover:text-pink-400 transition-colors duration-300 text-sm flex items-center gap-2 group">
-                      <span className="w-0 h-0.5 bg-pink-400 group-hover:w-4 transition-all duration-300"></span>
-                      {item.title}
+                    <Link
+                      to={item.link}
+                      className="group inline-flex items-center gap-0 hover:gap-2 text-[13px] sm:text-sm text-slate-400 hover:text-purple-300 transition-all duration-200"
+                    >
+                      <span className="w-0 h-0.5 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 group-hover:w-2.5 transition-all duration-200" />
+                      <span>{item.title}</span>
                     </Link>
                   </li>
                 ))}
@@ -152,43 +156,45 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Contact Bar */}
-          <div className="mb-12 p-6 rounded-2xl bg-slate-800/50 backdrop-blur-sm border border-slate-700/50">
-            <div className="flex flex-wrap justify-center gap-8 text-sm">
-              <a href="mailto:info@nityasundaramproduction.com" className="flex items-center gap-2 text-slate-300 hover:text-pink-400 transition-colors duration-300">
-                <Mail className="w-4 h-4" />
-                <span>info@nityasundaramproduction.com</span>
-              </a>
-              <a href="tel:+918637200635" className="flex items-center gap-2 text-slate-300 hover:text-pink-400 transition-colors duration-300">
-                <Phone className="w-4 h-4" />
-                <span>+91 8637200635</span>
-              </a>
-              <div className="flex items-center gap-2 text-slate-300">
-                <MapPin className="w-4 h-4" />
-                <span>Bhubaneswar , India</span>
-              </div>
-              <div className="flex items-center gap-2 text-slate-300">
-                <MapPin className="w-4 h-4" />
-                <span>Balasore , India</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Bar */}
-          <div className="pt-8 border-t border-slate-800">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <p className="text-slate-400 md:text-lg text-xs ">
-                © 2026 Nityasundaram Productions. All rights reserved.
-              </p>
-              <div className="flex gap-6 text-sm">
-                <a  className="text-slate-400 hover:text-pink-400 transition-colors duration-300">Privacy Policy</a>
-                <a  className="text-slate-400 hover:text-pink-400 transition-colors duration-300">Terms of Service</a>
-                <a  className="text-slate-400 hover:text-pink-400 transition-colors duration-300">Cookies</a>
-              </div>
-            </div>
+          {/* Industries: 2-column grid on mobile as well as desktop */}
+          <div className="lg:col-span-4 space-y-3.5 sm:space-y-4 pt-6 border-t border-white/10 lg:pt-0 lg:border-t-0">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-white/90">
+              {footerLinks.industries.title}
+            </h3>
+            <ul className="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-2.5">
+              {footerLinks.industries.links.map((item, index) => (
+                <li key={index}>
+                  <Link
+                    to={item.link}
+                    className="group inline-flex items-center gap-0 hover:gap-2 text-[13px] sm:text-sm text-slate-400 hover:text-purple-300 transition-all duration-200"
+                  >
+                    <span className="w-0 h-0.5 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 group-hover:w-2.5 transition-all duration-200" />
+                    <span>{item.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-      </footer>
-    </div>
+
+        {/* Bottom Bar */}
+        <div className="mt-10 sm:mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 text-xs sm:text-sm text-slate-500">
+          <p className="text-center sm:text-left">
+            © 2026 Nitya Sundaram Productions. All rights reserved.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link to="/contact" className="hover:text-purple-300 transition-colors duration-200">
+              Privacy Policy
+            </Link>
+            <Link to="/contact" className="hover:text-purple-300 transition-colors duration-200">
+              Terms of Service
+            </Link>
+            <Link to="/contact" className="hover:text-purple-300 transition-colors duration-200">
+              Cookies
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }

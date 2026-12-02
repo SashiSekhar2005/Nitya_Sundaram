@@ -1,40 +1,37 @@
 "use client";
 import React from "react";
-import { SparklesCore } from "@/components/ui/sparkles";
+import { Users } from "lucide-react";
+
+// Swap this path when your real team group photo is ready in public/TechIMG/
+const TEAM_HERO_IMAGE = "/TechIMG/Businesses Trust SDH_result1.webp";
 
 export function SparklesPreview() {
   return (
-    <div
-      className="h-screen w-full bg-black flex flex-col items-center justify-center overflow-hidden ">
-      <h1
-        className="md:text-7xl text-3xl lg:text-9xl font-bold text-center text-white relative z-20 italic">
-        OUR PHILOSOPHY
-      </h1>
-      <div className="w-full h-40 relative">
-        {/* Gradients */}
-        <div
-          className="absolute inset-x-20 top-0 bg-gradient-to-r from-transparent via-indigo-500 to-transparent h-[2px] w-3/4 blur-sm" />
-        <div
-          className="absolute inset-x-20 top-0 bg-gradient-to-r from-transparent via-indigo-500 to-transparent h-px w-3/4" />
-        <div
-          className="absolute inset-x-60 top-0 bg-gradient-to-r from-transparent via-sky-500 to-transparent h-[5px] w-1/4 blur-sm" />
-        <div
-          className="absolute inset-x-80 top-0 bg-gradient-to-r from-transparent via-sky-500 to-transparent h-px w-1/4" />
+    <section className="relative w-full min-h-[65vh] md:min-h-[75vh] bg-brand-dark text-white flex items-end md:items-center justify-center overflow-hidden pt-24 pb-12 px-4 sm:px-6 lg:px-8">
+      {/* Team / Studio Photo Background */}
+      <img
+        src={TEAM_HERO_IMAGE}
+        alt="Nitya Sundaram Productions team"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/65 to-brand-dark/45" />
 
-        {/* Core component */}
-        <SparklesCore
-          background="transparent"
-          minSize={0.4}
-          maxSize={1}
-          particleDensity={5000}
-          className="w-full h-full"
-          particleColor="#FFFFFF" />
-          
+      {/* Foreground Hero Content */}
+      <div className="relative z-10 max-w-4xl mx-auto text-center rounded-3xl bg-slate-950/55 backdrop-blur-md border border-white/15 px-6 py-8 sm:px-10 sm:py-12 shadow-2xl">
+        <span className="inline-flex items-center gap-2 rounded-full bg-brand-gold/20 border border-brand-gold/40 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-gold mb-4">
+          <Users className="w-3.5 h-3.5" />
+          About Nitya Sundaram Productions
+        </span>
 
-        {/* Radial Gradient to prevent sharp edges */}
-        <div
-          className="absolute inset-0 w-full h-full bg-black [mask-image:radial-gradient(350px_200px_at_top,transparent_20%,white)]"></div>
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          Where Vision Meets{" "}
+          <span className="text-brand-gold">Precision</span>
+        </h1>
+
+        <p className="mt-4 text-sm sm:text-base md:text-xl text-slate-200 max-w-2xl mx-auto">
+          A purpose-driven creative and technology studio crafting scalable digital systems.
+        </p>
       </div>
-    </div>
+    </section>
   );
 }

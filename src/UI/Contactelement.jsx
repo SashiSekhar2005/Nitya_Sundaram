@@ -1,254 +1,352 @@
-import React from 'react'
-import { ArrowRight, Star, Code, PenTool, Database ,ShieldCheck, UserCheck ,Mail ,Phone , Globe ,  MapPin, Clock, Globe2, Compass   } from 'lucide-react';
-import { Link } from 'react-router';
+import React, { useState } from "react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Send,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/@21.2933127,86.6873629,38a,75y,330.04h,91.17t/data=!3m7!1e1!3m5!1smSUdYdOe2X91mnV_2Qea5Q!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1.1702891748346076%26panoid%3DmSUdYdOe2X91mnV_2Qea5Q%26yaw%3D330.0374240120974!7i13312!8i6656?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D";
 
-
-function Con(){
-    return(
-        <section className="relative md:h-screen pt-09 pb-20 lg:pt-18 lg:pb-32 overflow-hidden ">
-      {/* Background Orbs */}
-      <div className="absolute top-0 -left-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
-      <div className="absolute top-0 -right-4 w-72 h-72 bg-indigo-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
-      <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
-
-
-
-      <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row flex-col-reverse items-center gap-12 relative z-10 mt-20 md:mt-0">
-        <div className="lg:w-1/2 text-center lg:text-left">
-
-
-          <div className="inline-flex items-center space-x-2 bg-indigo-50 border border-indigo-100 rounded-full px-4 py-1.5 mb-6">
-            <Star className="w-4 h-4 text-indigo-600 fill-indigo-600" />
-            <span className="text-xs font-bold text-indigo-800 uppercase tracking-widest">Global Creative Studio</span>
-          </div>
-
-          <h1 className="text-5xl lg:text-7xl font-extrabold text-slate-900 leading-tight mb-6">
-            Contact <span className="gradient-text">Nitya Sundaram</span> Productions
-          </h1>
-          <p className="text-lg lg:text-xl text-slate-600 max-w-2xl mb-10 leading-relaxed">
-            At Nitya Sundaram Productions, we are committed to delivering excellence in every project we undertake. Our mission is to transform your creative ideas into impactful realities through professional expertise, innovation, and dedication.
-          </p>
-          <p className="text-lg lg:text-xl text-slate-600 max-w-2xl mb-10 leading-relaxed">
-            Whether you are seeking information about our services, exploring collaboration opportunities, or planning a new project, our team is here to assist you with complete transparency and professionalism.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
-            <a 
-              href="tel:+918637200635" 
-              className="w-full sm:w-auto px-8 py-4 bg-indigo-600 text-white rounded-2xl font-bold shadow-xl shadow-indigo-200 flex items-center justify-center space-x-2 hover:bg-indigo-700 transition-all hover:-translate-y-1"
-            >
-              <span>Connect With Us</span>
-              <ArrowRight className="w-5 h-5" />
-            </a>
-            <Link to="/services"
-              
-              className="w-full sm:w-auto px-8 py-4 bg-white text-indigo-600 border-2 border-indigo-50 rounded-2xl font-bold flex items-center justify-center space-x-2 hover:bg-indigo-50 transition-all"
-            >
-              <span>Our Services</span>
-            </Link>
-            
-          </div>
-        </div>
-
-        <div className="lg:w-1/2 w-full  relative flex justify-center">
-          <div className="relative w-full max-w-md aspect-square">
-            {/* Abstract Creative-Tech Illustration */}
-            <div className="absolute inset-0 flex items-center justify-center">
-             
-             
-              
-              {/* Floating Icons */}
-              <img src="/TechIMG/Realistic Nature Logo_result2.webp" loading="lazy" alt="" className='w-90 md:w-120 object-contain' />
-              
-              {/* Central Logo Symbol */}
-            
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    )
-};
-
-
-function Trust(){
-    return(
-        <div className="bg-white border-y border-slate-100 py-10">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex items-center space-x-5 lg:w-2/3">
-            <div className="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 border-2 border-indigo-100 shadow-lg">
-              <img 
-                src="/TechIMG/Realistic Nature Logo_result2.webp" 
-                alt="Nitya Sundaram" 
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-            <div>
-              <div className="flex items-center space-x-2 mb-1">
-                <h3 className="font-bold text-lg text-slate-900">Nitya Sundaram</h3>
-                <ShieldCheck className="w-4 h-4 text-blue-500" />
-              </div>
-              <p className="text-slate-600 leading-relaxed text-sm md:text-base">
-                Founder and creative-technology visionary behind our production and services team. 
-                With a passion for digital craftsmanship, Nitya leads our efforts in building high-trust, 
-                scalable tech solutions that define industry standards.
-              </p>
-            </div>
-          </div>
-          
-        </div>
-      </div>
-    </div>
-    )
-};
-
-
-function Concard(){
-    const CONTACT_CARDS = [
-  {
-    id: 'email',
-    title: 'Email Us',
-    value: 'info@nityasundaramproduction.com',
-    sub: 'Business & Support inquiries',
-    icon: <Mail className="w-6 h-6 text-indigo-600" />
-  },
-  {
-    id: 'phone',
-    title: 'Call Us',
-    value: '+91 8637200635',
-    sub: 'Mon-Fri, 11am - 9pm ',
-    icon: <Phone className="w-6 h-6 text-purple-600" />
-  },
-  {
-    id: 'visit',
-    title: 'Work Globally',
-    value: 'IND • NYC • BLR',
-    sub: 'Remote-first, client-focused',
-    icon: <Globe className="w-6 h-6 text-pink-600" />
-  }
+const NEEDS = [
+  "Website Development",
+  "Mobile App Development",
+  "Custom Software / Portal",
+  "AI & Machine Learning",
+  "Digital Marketing & SEO",
+  "Cloud & DevOps",
 ];
-    return(
-        <section className="py-24 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl font-extrabold text-slate-900 mb-4">Get in Touch</h2>
-          <p className="text-slate-600 max-w-2xl mx-auto">
-            We welcome all inquiries and look forward to connecting with you. Reach out to us for detailed information about our productions, services, and creative solutions.
+
+const BUDGETS = [
+  "Under ₹25,000",
+  "₹25,000 – ₹65,000",
+  "₹65,000 – ₹1,50,000",
+  "₹1,50,000+",
+];
+
+function Con() {
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    need: NEEDS[0],
+    budget: BUDGETS[1],
+    details: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  const whatsappText = encodeURIComponent(
+    `Hi Nitya Sundaram Productions,\nName: ${formData.name}\nPhone: ${formData.phone}\nNeed: ${formData.need}\nBudget: ${formData.budget}${
+      formData.details ? `\nNote: ${formData.details}` : ""
+    }`
+  );
+
+  return (
+    <section className="relative bg-brand-surface text-slate-900 pt-24 pb-16 sm:pt-28 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      {/* Subtle ambient orbs */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-brand-gold/15 blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-brand-teal/10 blur-3xl" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto">
+        {/* Top Heading + Badges */}
+        <div className="max-w-3xl mb-10 sm:mb-12">
+          <div className="flex flex-wrap items-center gap-2.5 mb-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-gold/20 border border-brand-gold/40 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-earth">
+              <Sparkles className="w-3.5 h-3.5" />
+              Get in Touch
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3.5 py-1 text-xs font-bold text-emerald-800">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              We reply within 24 hours
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-teal/10 border border-brand-teal/20 px-3.5 py-1 text-xs font-semibold text-brand-teal">
+              <Clock className="w-3.5 h-3.5" />
+              Mon–Fri: 9 AM – 9 PM
+            </span>
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-brand-teal leading-tight">
+            Let&apos;s Build Something{" "}
+            <span className="bg-gradient-to-r from-brand-teal to-brand-earth bg-clip-text text-transparent underline decoration-brand-gold/70 decoration-4 underline-offset-8">
+              Impactful
+            </span>
+          </h1>
+          <p className="mt-3 text-sm sm:text-base text-slate-600">
+            Share your project details below or reach us directly on Call or WhatsApp.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {CONTACT_CARDS.map((card) => (
-            <div 
-              key={card.id} 
-              className="group bg-white p-10 rounded-[32px] border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 relative overflow-hidden"
-            >
-              {/* Decorative Circle */}
-              <div className="absolute -top-10 -right-10 w-32 h-32 bg-indigo-50 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
-              
-              <div className="relative z-10">
-                <div className="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
-                  {card.icon}
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">{card.title}</h3>
-                <p className="text-indigo-600 font-bold text-[15px] md:text-lg mb-1">{card.value}</p>
-                <p className="text-slate-500 text-sm font-medium">{card.sub}</p>
-              </div>
-            </div>
-          ))}
+
+        {/* Prominent Mobile Tap-to-Call & WhatsApp Buttons */}
+        <div className="grid grid-cols-2 gap-3 mb-8 lg:hidden">
+          <a
+            href="tel:+918637200635"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-brand-gold hover:bg-brand-gold-hover py-3.5 px-4 text-sm font-bold text-slate-950 shadow-md"
+          >
+            <Phone className="w-4 h-4" />
+            <span>Tap to Call</span>
+          </a>
+          <a
+            href="https://wa.me/918637200635"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 py-3.5 px-4 text-sm font-bold text-white shadow-md"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>WhatsApp</span>
+          </a>
         </div>
-      </div>
-    </section>
-    )
-};
 
+        {/* Left: Short Form | Right: Live Google Map + Office Photo */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Short Form */}
+          <div className="lg:col-span-5 rounded-3xl bg-white/85 backdrop-blur-xl border border-white ring-1 ring-brand-earth/15 p-6 sm:p-8 shadow-[0_12px_40px_rgba(15,76,92,0.08)]">
+            <h2 className="text-xl sm:text-2xl font-bold text-brand-teal mb-1">
+              Request a Free Quote
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 mb-6">
+              Takes less than a minute. Zero obligation.
+            </p>
 
-function Globalpre(){
-    return(
-            <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
-      {/* Abstract Background Design */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[100px]"></div>
-      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-purple-500/10 rounded-full blur-[100px]"></div>
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
-          <div className="lg:w-1/2">
-            <h2 className="text-4xl font-extrabold mb-10">Global Presence</h2>
-            
-            <div className="space-y-10">
-              <div className="flex items-start space-x-6 group">
-                <div className="w-14 h-14 bg-indigo-500/20 rounded-2xl flex items-center justify-center group-hover:bg-indigo-500/40 transition-colors">
-                  <MapPin className="w-7 h-7 text-indigo-400" />
-                </div>
-                <div>
-                  <h4 className="text-xl font-bold mb-2">Business Address</h4>
-                  <p className="text-slate-400 text-lg">
-                    NITYASUNDARAM HOUSE <br />
-                    KHANDAGIRI, BHUBANESWAR ,
-                    INDIA 
-                  </p>
+            {submitted ? (
+              <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-3">
+                <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
+                <h3 className="text-lg font-bold text-slate-900">
+                  Inquiry Ready to Send!
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600">
+                  Choose WhatsApp or Email below to send your brief directly to our team.
+                </p>
+                <div className="flex flex-col gap-2.5 pt-2">
+                  <a
+                    href={`https://wa.me/918637200635?text=${whatsappText}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 py-2.5 px-5 text-xs sm:text-sm font-bold text-white"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Send via WhatsApp</span>
+                  </a>
+                  <a
+                    href={`mailto:info@nityasundaramproduction.com?subject=${encodeURIComponent(
+                      `Project Inquiry: ${formData.need} - ${formData.name}`
+                    )}&body=${whatsappText}`}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold hover:bg-brand-gold-hover py-2.5 px-5 text-xs sm:text-sm font-bold text-slate-950"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Send via Email</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="text-xs font-semibold text-slate-500 hover:text-slate-800 pt-1 cursor-pointer"
+                  >
+                    Edit details
+                  </button>
                 </div>
               </div>
-
-              <div className="flex items-start space-x-6 group">
-                <div className="w-14 h-14 bg-purple-500/20 rounded-2xl flex items-center justify-center group-hover:bg-purple-500/40 transition-colors">
-                  <Clock className="w-7 h-7 text-purple-400" />
-                </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <h4 className="text-xl font-bold mb-2">Working Hours</h4>
-                  <p className="text-slate-400 text-lg">
-                    Mon — Fri: 09:00 - 21:00 <br />
-                    Sat — Sun: Priority Support Only
-                  </p>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="Enter your full name"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-brand-teal"
+                  />
                 </div>
-              </div>
 
-              <div className="flex items-start space-x-6 group">
-                <div className="w-14 h-14 bg-pink-500/20 rounded-2xl flex items-center justify-center group-hover:bg-pink-500/40 transition-colors">
-                  <Globe2 className="w-7 h-7 text-pink-400" />
-                </div>
                 <div>
-                  <h4 className="text-xl font-bold mb-2">Global Support</h4>
-                  <p className="text-slate-400 text-lg">
-                    We manage projects across 192 continents.<br />
-                    Remote-first operations, global mindset.
-                  </p>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Phone / WhatsApp Number
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    placeholder="+91 98765 43210"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-brand-teal"
+                  />
                 </div>
-              </div>
-            </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    What Do You Need?
+                  </label>
+                  <select
+                    value={formData.need}
+                    onChange={(e) => setFormData({ ...formData, need: e.target.value })}
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-brand-teal"
+                  >
+                    {NEEDS.map((n) => (
+                      <option key={n} value={n}>
+                        {n}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Estimated Budget Range
+                  </label>
+                  <select
+                    value={formData.budget}
+                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-brand-teal"
+                  >
+                    {BUDGETS.map((b) => (
+                      <option key={b} value={b}>
+                        {b}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Brief Note (Optional)
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={formData.details}
+                    onChange={(e) => setFormData({ ...formData, details: e.target.value })}
+                    placeholder="1–2 lines about your project..."
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-brand-teal"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold hover:bg-brand-gold-hover py-3.5 px-6 text-sm font-bold text-slate-950 shadow-md shadow-amber-500/20 transition-colors cursor-pointer"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>Get Free Quote</span>
+                </button>
+              </form>
+            )}
           </div>
 
-          <div className="lg:w-1/2 w-full h-[450px] relative">
-            <div className="absolute inset-0 bg-slate-800 rounded-[40px] overflow-hidden border border-slate-700 shadow-2xl">
-              <div className="absolute inset-0 flex items-center justify-center text-slate-600 opacity-20">
-                <Compass className="w-64 h-64" />
-              </div>
-              <img 
-                src="https://picsum.photos/seed/map/800/600" 
-                alt="Map Location" 
-                className="w-full h-full object-cover grayscale opacity-40"
+          {/* Right Column: Live Google Map + Office Entrance Photo + Direct Info */}
+          <div className="lg:col-span-7 space-y-5">
+            {/* Live Google Map */}
+            <div className="relative h-[280px] sm:h-[340px] rounded-3xl overflow-hidden border border-white ring-1 ring-brand-earth/15 shadow-lg bg-slate-900">
+              <iframe
+                title="Nitya Sundaram Productions Office Location"
+                src="https://maps.google.com/maps?q=21.2933127,86.6873629&z=17&output=embed"
+                className="w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
-              
-              {/* Location Marker Overlay */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-indigo-500 rounded-full animate-ping opacity-75"></div>
-                  <div className="relative w-6 h-6 bg-indigo-500 rounded-full border-4 border-slate-900"></div>
+              <a
+                href={GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute bottom-4 left-4 right-4 sm:right-auto bg-slate-950/85 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 text-xs font-semibold text-white hover:bg-slate-950 transition-colors flex items-center justify-between sm:justify-start gap-2 shadow-lg"
+              >
+                <span className="flex items-center gap-2 truncate">
+                  <MapPin className="w-4 h-4 text-brand-gold shrink-0" />
+                  <span className="truncate">Above Axis Bank, Soro, Balasore</span>
+                </span>
+                <ExternalLink className="w-3.5 h-3.5 text-brand-gold shrink-0" />
+              </a>
+            </div>
+
+            {/* Office Entrance Photo + Direct Contact Strip */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {/* Office Entrance Photo Card */}
+              <div className="group relative min-h-[190px] rounded-3xl overflow-hidden border border-white ring-1 ring-brand-earth/15 shadow-md">
+                <img
+                  src="/TechIMG/Businesses Trust SDH_result1.webp"
+                  alt="Nitya Sundaram Productions studio entrance"
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent" />
+                <div className="relative z-10 h-full p-5 flex flex-col justify-end text-white">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-brand-gold">
+                    Our Offices
+                  </p>
+                  <p className="text-sm font-bold mt-0.5">
+                    Soro, Balasore &amp; Khandagiri, Bhubaneswar
+                  </p>
+                  <p className="text-xs text-slate-300 mt-0.5">Odisha, India</p>
                 </div>
-                <div className="mt-4 bg-white/10 backdrop-blur-md px-4 py-2 rounded-lg border border-white/20 text-xs font-bold tracking-widest uppercase">
-                  NSP HQ - New York
+              </div>
+
+              {/* Direct Call, WhatsApp & Email Card */}
+              <div className="rounded-3xl bg-white/85 backdrop-blur-xl border border-white ring-1 ring-brand-earth/15 p-5 shadow-md flex flex-col justify-between space-y-3">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-brand-earth">
+                    Direct Channels
+                  </p>
+                  <div className="mt-3 space-y-2.5 text-sm">
+                    <a
+                      href="tel:+918637200635"
+                      className="flex items-center gap-2.5 font-semibold text-brand-teal hover:text-brand-earth transition-colors"
+                    >
+                      <Phone className="w-4 h-4 text-brand-gold shrink-0" />
+                      <span>+91 8637200635</span>
+                    </a>
+                    <a
+                      href="mailto:info@nityasundaramproduction.com"
+                      className="flex items-center gap-2.5 font-medium text-slate-600 hover:text-brand-teal transition-colors min-w-0"
+                    >
+                      <Mail className="w-4 h-4 text-brand-earth shrink-0" />
+                      <span className="truncate">info@nityasundaramproduction.com</span>
+                    </a>
+                  </div>
                 </div>
+
+                <a
+                  href="https://wa.me/918637200635"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 py-2.5 px-4 text-xs font-bold text-white transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Chat on WhatsApp</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-    )
-};
+  );
+}
 
+function Trust() {
+  return null;
+}
 
+function Concard() {
+  return null;
+}
 
-export { Con , Trust , Concard ,Globalpre } ;
+function Globalpre() {
+  return null;
+}
+
+export { Con, Trust, Concard, Globalpre };

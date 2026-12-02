@@ -18,58 +18,69 @@ import { Typewriter } from "@/Textanimation.jsx/Typewrite.jsx";
 import { MorphingText } from "@/components/ui/morphing-text.jsx";
 import { Helmet } from "react-helmet-async";
 import Faqs from "@/Textanimation.jsx/Faqs.jsx";
+import TrustBar from "@/UI/Trustbar.jsx";
+import StudioMosaic from "@/UI/StudioMosaic.jsx";
+import HowWeWork from "@/UI/HowWeWork.jsx";
+import ClientVoices from "@/UI/ClientVoices.jsx";
 
 const Home = () => {
   const faqs = [
     {
-      q: "What is NityaSundaram Productions?",
-      a: "Nitya Sundaram Productions is a boutique creative and technology studio dedicated to transforming ideas into impactful digital solutions. We specialize in blending strategy, creativity, and advanced technology to build scalable products, powerful brands, and future-ready systems. Rooted in purpose and execution excellence, we work with visionaries across industries to turn concepts into reality—focusing on innovation, sustainability, and long-term value."
+      q: "What is Nitya Sundaram Productions?",
+      a: "We are a creative technology studio in Odisha building scalable web platforms, mobile apps, AI automation, and cloud systems with clarity and precision."
     },
     {
-      q: "What makes NityaSundaram Productions different?",
-      a: "Nitya Sundaram Production stands apart through its purpose-driven approach to technology and creativity. We don’t just deliver services—we build partnerships, invest time, and deeply understand every vision we work on. Our process blends strategic thinking, artistic expression, and advanced technical execution to create solutions that are meaningful, scalable, and future-ready."
+      q: "What makes Nitya Sundaram Productions different?",
+      a: "We work as long-term product partners—combining clean design, reliable full-stack engineering, and transparent timelines instead of rushed templates."
     },
     {
       q: "What services do you provide?",
-      a: "At Nitya Sundaram Production, we offer a complete range of technology and creative services designed to bring your vision to life. Our expertise includes Artificial Intelligence & Machine Learning, Web Development, Mobile App Development, Custom Software Development, UI/UX and Branding Design, Digital Marketing, Social Media and Content Marketing, Cloud Setup & Hosting, and Cyber Security."
+      a: "We deliver AI & Machine Learning, Website & Mobile App Development, Custom Software, UI/UX Design, Digital Marketing, and Cloud & DevOps."
     },
     {
       q: "Can you help from idea to launch?",
-      a: "Yes, absolutely. At Nitya Sundaram Production, we support you through the entire journey—from concept to completion. We start by understanding your idea, refining the strategy, and shaping the vision. From there, we handle research, design, development, testing, and final deployment."
+      a: "Yes. We handle discovery, wireframes, UI/UX, full-stack development, testing, deployment, and post-launch optimization under one roof."
     },
     {
       q: "How do I start a project with you?",
-      a: "Getting started is simple. Reach out to us through our contact form, email, or social channels and share your idea or requirements. We’ll schedule a discovery call to understand your vision, goals, and expectations.From there, we create a clear strategy, timeline, and customized proposal tailored to your project. Once everything is aligned, we begin the execution process and turn your vision into reality."
+      a: "Book a free discovery call via our Contact page, phone, or WhatsApp. We reply within 24 hours with a clear roadmap and quote."
     },
-   
   ];
   return (
     <div>
       <Helmet>
-        <title>NITYASUNDARAM PRODUCTIONS</title>
+        <title>Nitya Sundaram Productions | Web, App, AI &amp; Digital Solutions</title>
 
         <meta
           name="description"
-          content="Nityasundaram Productions is a professional tech agency specializing in Fullstack apps, websites, Digital Marketing , UI/UX design, SEO optimization, and custom software solutions."
+          content="Nitya Sundaram Productions is a full-service technology and creative studio in Odisha building scalable web platforms, mobile apps, AI solutions, custom software, and digital growth systems."
         />
         <meta
           name="keywords"
-          content="Nityasundaram Productions, Nityasundaram , React development agency, tech agency India, web development company, SEO services, UI UX design, React apps, software development , Digital Marketing ,web development Bhubhaneswar  "
+          content="Nitya Sundaram Productions, React development agency, tech agency India, web development company, mobile app development, AI solutions, custom software, digital marketing, web development Bhubaneswar, Balasore"
         />
-        <meta name="author" content="Nityasundaram Productions" />
+        <meta name="author" content="Nitya Sundaram Productions" />
         <meta name="robots" content="index, follow"></meta>
       </Helmet>
       <VortexDemo />
+      <TrustBar />
 
       <Essence />
       <Scrollitem />
-      <h1 className="mx-auto text-center text-2xl md:text-5xl py-5 bg-black text-white font-bold  ">
-        {" "}
-        OUR TECH STACK
-      </h1>
+      <div className="bg-brand-surface border-t border-brand-earth/15 pt-14 pb-4 text-center px-4">
+        <span className="inline-flex items-center rounded-full bg-brand-gold/20 border border-brand-gold/40 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-earth mb-3">
+          Technologies
+        </span>
+        <h2 className="text-2xl sm:text-4xl md:text-5xl text-brand-teal font-extrabold tracking-tight">
+          Our Tech Stack
+        </h2>
+      </div>
       <InfiniteMovingCardsDemo />
       <HeroScroll />
       <ParallaxDemo />
+      <StudioMosaic />
+      <HowWeWork />
+      <ClientVoices />
       <Typewriter />
       <Faqs faqs={faqs} />
       

@@ -6,7 +6,12 @@ import { InfiniteMovingCards } from "@/components/ui/infinite-moving-cards";
 export function InfiniteMovingCardsDemo() {
   return (
     <div
-      className="h-[40rem] flex flex-col antialiased bg-black dark:bg-black dark:bg-grid-white/[0.05] items-center justify-center relative overflow-hidden">
+      className="relative py-8 md:py-12 flex flex-col antialiased bg-brand-surface items-center justify-center overflow-hidden border-b border-brand-earth/15">
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(15,76,92,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,76,92,0.05)_1px,transparent_1px)] bg-[size:32px_32px]" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 h-64 w-64 rounded-full bg-brand-gold/15 blur-3xl" />
+        <div className="absolute top-1/2 right-1/4 -translate-y-1/2 h-64 w-64 rounded-full bg-brand-teal/10 blur-3xl" />
+      </div>
       <InfiniteMovingCards items={tech1} direction="right" speed="fast" />
       <InfiniteMovingCards items={tech2} direction="left" speed="fast" />
       <InfiniteMovingCards items={tech3} direction="right" speed="fast" />
@@ -15,8 +20,8 @@ export function InfiniteMovingCardsDemo() {
   );
 }
 
-const w=80;
-const y=50;
+const w = 42;
+const y = 32;
 
 const tech1 = [
   { 

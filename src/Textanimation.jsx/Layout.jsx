@@ -9,7 +9,7 @@ export function LayoutTextFlipDemo() {
         className="relative mx-4 my-4 flex flex-col items-center justify-center gap-4 text-center sm:mx-0 sm:mb-0 sm:flex-row">
         <LayoutTextFlip
           text="Welcome to "
-          words={["NITYASUNDARAM PRODUCTIONS", "WORLD OF TECHNOLOGY", "The Matrix", "The Jungle"]} />
+          words={["NITYA SUNDARAM PRODUCTIONS", "WORLD OF TECHNOLOGY", "The Matrix", "The Jungle"]} />
       </motion.div>
       <p
         className="mt-4 text-center text-2xl text-neutral-600 dark:text-neutral-400">

@@ -1,67 +1,58 @@
-
 "use client";
- 
+
 import React from "react";
 import { WobbleCard } from "../components/ui/wobble-card";
 
-//wooble card
 export default function Newcard() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 max-w-7xl mx-auto w-full bg-black ">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 bg-black">
       <WobbleCard
-        containerClassName="col-span-1 lg:col-span-2 h-full bg-green-800 min-h-[500px] lg:min-h-[300px]"
-        className=""
+        containerClassName="col-span-1 lg:col-span-2 h-full bg-emerald-900 min-h-[320px]"
+        className="flex flex-col justify-between"
       >
-        <div className="">
-          <h2 className="text-left text-balance border-s-4 p-2 text-base md:text-xl lg:text-3xl font-semibold tracking-[-0.015em] text-white">
-            WHO WE ARE ?
+        <div className="max-w-lg relative z-10">
+          <h2 className="text-left text-balance border-s-4 border-white/80 pl-3 text-lg md:text-2xl lg:text-3xl font-semibold tracking-[-0.015em] text-white">
+            WHO WE ARE
           </h2>
-          <p className="mt-4    text-neutral-200">
-           
-We are a technology-driven digital agency focused on building scalable, secure, and performance-oriented solutions. At NITYA SUNDARAM PRODUCTION, we combine strategy, design, and engineering to help businesses grow and innovate confidently.
-          </p>
-           <p className="mt-4    text-neutral-200">
-           
-We are a technology-driven digital agency focused on building scalable, secure, and performance-oriented solutions. At NITYA SUNDARAM PRODUCTION, we combine strategy, design, and engineering to help businesses grow and innovate confidently.
+          <p className="mt-4 text-sm sm:text-base text-neutral-200 leading-relaxed">
+            We are a technology-driven creative studio focused on building scalable, secure, and performance-oriented digital solutions. At Nitya Sundaram Productions, we combine strategy, design, and engineering to help businesses innovate with confidence.
           </p>
         </div>
         <img
-          src="public/TechIMG/2022 concept business people show the future of big data technology metaverse through networking _ Premium Photo.jpg"
-          width={500}
-          height={500}
-          alt="linear demo image"
-          className="absolute -right-4 lg:-right-[20%] grayscale filter -bottom-10 object-contain rounded-2xl"
+          src="/TechIMG/Businesses Trust SDH_result1.webp"
+          width={380}
+          height={260}
+          alt="Nitya Sundaram Productions business partnership"
+          className="mt-6 lg:mt-0 lg:absolute lg:-right-8 lg:-bottom-8 w-full max-w-[260px] sm:max-w-[320px] self-end object-cover rounded-2xl shadow-lg"
         />
       </WobbleCard>
-      <WobbleCard containerClassName="col-span-1 min-h-[300px]">
-        <h2 className="max-w-80  text-left text-balance text-base md:text-xl lg:text-3xl font-semibold tracking-[-0.015em] text-white">
-          No shirt, no shoes, no weapons.
+
+      <WobbleCard containerClassName="col-span-1 bg-slate-900 min-h-[260px]">
+        <h2 className="max-w-80 text-left text-balance text-lg md:text-2xl lg:text-3xl font-semibold tracking-[-0.015em] text-white">
+          Clarity, Craft &amp; Execution
         </h2>
-        <p className="mt-4 max-w-[26rem] text-left  text-base/6 text-neutral-200">
-          If someone yells “stop!”, goes limp, or taps out, the fight is over.
+        <p className="mt-4 max-w-[26rem] text-left text-sm sm:text-base text-neutral-300 leading-relaxed">
+          Every product is built with clear architecture, thoughtful design, and measurable long-term value.
         </p>
       </WobbleCard>
-      <WobbleCard containerClassName="col-span-1 lg:col-span-3 bg-pink-900 min-h-[500px] lg:min-h-[600px] xl:min-h-[300px]">
-        <div className="max-w-sm">
-          <h2 className="max-w-sm md:max-w-lg  text-left text-balance text-base md:text-xl lg:text-3xl font-semibold tracking-[-0.015em] text-white">
-            Signup for blazing-fast cutting-edge state of the art Gippity AI
-            wrapper today!
+
+      <WobbleCard containerClassName="col-span-1 lg:col-span-3 bg-purple-950 min-h-[320px]">
+        <div className="max-w-md relative z-10">
+          <h2 className="text-left text-balance text-lg md:text-2xl lg:text-3xl font-semibold tracking-[-0.015em] text-white">
+            Full-Stack Engineering &amp; AI Solutions
           </h2>
-          <p className="mt-4 max-w-[26rem] text-left  text-base/6 text-neutral-200">
-            With over 100,000 mothly active bot users, Gippity AI is the most
-            popular AI platform for developers.
+          <p className="mt-4 text-left text-sm sm:text-base text-neutral-200 leading-relaxed">
+            From custom web platforms and mobile apps to intelligent automation and cloud infrastructure—we deliver end-to-end digital systems built to scale.
           </p>
         </div>
         <img
-          src="/linear.webp"
-          width={500}
-          height={500}
-          alt="linear demo image"
-          className="absolute -right-10 md:-right-[40%] lg:-right-[20%] -bottom-10 object-contain rounded-2xl"
+          src="/TechIMG/Dashbord_result1.webp"
+          width={440}
+          height={300}
+          alt="Nitya Sundaram Productions dashboard solution"
+          className="mt-6 lg:mt-0 lg:absolute lg:-right-10 lg:-bottom-10 w-full max-w-[300px] sm:max-w-[380px] self-end object-cover rounded-2xl shadow-lg"
         />
       </WobbleCard>
     </div>
   );
 }
-
-

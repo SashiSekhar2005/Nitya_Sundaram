@@ -42,12 +42,31 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  /* Logo-derived brand palette */
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-hover: var(--brand-gold-hover);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-teal-light: var(--brand-teal-light);
+  --color-brand-earth: var(--brand-earth);
+  --color-brand-earth-soft: var(--brand-earth-soft);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-dark: var(--brand-dark);
 }
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  /* Logo-derived theme tokens: Sun (Gold), Water (Teal), Rock (Earth), Off-white & Dark */
+  --brand-gold: #e5a93c;
+  --brand-gold-hover: #d19224;
+  --brand-teal: #0f4c5c;
+  --brand-teal-light: #1b6b80;
+  --brand-earth: #8b5e3c;
+  --brand-earth-soft: #f5efe8;
+  --brand-surface: #faf8f5;
+  --brand-dark: #06060b;
+
+  --background: #faf8f5;
+  --foreground: #0f172a;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -134,6 +153,23 @@
 
   .animate-scroll-taglines {
     animation: scroll-taglines 5s alternate  infinite;
+  }
+
+  @keyframes trust-marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-trust-marquee {
+    animation: trust-marquee 28s linear infinite;
+  }
+
+  .animate-trust-marquee:hover {
+    animation-play-state: paused;
   }
 }
 

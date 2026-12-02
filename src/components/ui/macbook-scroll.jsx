@@ -55,16 +55,16 @@ export const MacbookScroll = ({
   return (
     <div
       ref={ref}
-      className="flex md:min-h-[180vh] shrink-0 scale-[0.35] transform flex-col items-center justify-start py-0 [perspective:800px] sm:scale-50 md:scale-100 md:py-0">
+      className="flex min-h-[420px] sm:min-h-[540px] md:min-h-[180vh] shrink-0 scale-[0.35] transform flex-col items-center justify-start py-0 [perspective:800px] sm:scale-50 md:scale-100 md:py-0">
       <motion.h2
         style={{
           translateY: textTransform,
           opacity: textOpacity,
         }}
-        className="mb-20 text-center text-3xl font-bold text-neutral-800 dark:text-white">
+        className="mb-20 text-center text-2xl sm:text-3xl font-bold text-neutral-800 dark:text-white px-4">
         {title || (
           <span>
-            This Macbook is built with Tailwindcss. <br /> No kidding.
+            Engineered by Nitya Sundaram Productions.
           </span>
         )}
       </motion.h2>
