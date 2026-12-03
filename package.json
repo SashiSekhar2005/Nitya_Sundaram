@@ -54,6 +54,7 @@
     "tailwindcss": "^4.1.18",
     "three": "^0.182.0",
     "vaul": "^1.1.2",
+    "vgpu": "^0.6.0",
     "zod": "^4.2.1"
   },
   "devDependencies": {

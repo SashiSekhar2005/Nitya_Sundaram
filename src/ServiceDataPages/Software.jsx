@@ -14,7 +14,7 @@ export default function SoftwareDevelpoment() {
       badge="Software Development"
       title="Custom Software Built for Your Operations"
       subtitle="Replace manual spreadsheets with secure, role-based internal tools and scalable APIs."
-      heroImage="/TechIMG/culture-coding.jpg"
+      heroImage="/TechIMG/software.jpg"
       whatYouGet={[
         {
           icon: Code2,

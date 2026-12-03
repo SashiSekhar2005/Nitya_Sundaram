@@ -11,10 +11,10 @@ export default function AIStudioWebsite() {
           "Custom AI chatbots, predictive analytics, and intelligent workflow automation engineered by Nitya Sundaram Productions.",
         keywords: "AI development, Machine Learning, AI chatbots, predictive analytics, Bhubaneswar, Odisha",
       }}
-      badge="AI & Machine Learning"
+      
       title="Intelligent Systems Built for Real Business"
       subtitle="Automate repetitive workflows, deploy 24/7 AI assistants, and turn raw data into clear decisions."
-      heroImage="/TechIMG/Dashbord_result1.webp"
+      heroImage="/TechIMG/Ai_mage.png"
       whatYouGet={[
         {
           icon: Bot,

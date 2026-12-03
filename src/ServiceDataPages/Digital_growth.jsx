@@ -14,7 +14,7 @@ export default function DigitalMarketing() {
       badge="Digital Marketing"
       title="Measurable Growth That Compounds"
       subtitle="Technical SEO, high-converting landing pages, and targeted campaigns built for qualified leads."
-      heroImage="/TechIMG/culture-standup.jpg"
+      heroImage="/TechIMG/Digital.jpeg"
       whatYouGet={[
         {
           icon: Search,

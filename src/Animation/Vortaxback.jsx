@@ -27,7 +27,7 @@ export function VortexDemo() {
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.25)_55%,transparent_85%)]" />
 
       {/* Hero Foreground Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center px-4 md:px-10 w-full max-w-6xl mx-auto text-center">
+      <div className="relative z-10 flex flex-col items-center justify-center px-3 md:px-8 w-full max-w-7xl mx-auto text-center">
         <TextSequence />
 
         <p className="text-white/85 text-sm sm:text-base md:text-xl max-w-2xl mt-5 font-medium">

@@ -11,6 +11,7 @@ import AIStudioWebsite from "./ServiceDataPages/Ai&Ml.jsx";
 
 import Join from "./pages/Join.jsx";
 import Footer from "./UI/Footer.jsx";
+import { FloatingWhatsApp } from "./components/ui/WhatsAppButton.jsx";
 
 import WebDevelopment from "./ServiceDataPages/Website.jsx";
 import AppDevelopment from "./ServiceDataPages/Appdev.jsx";
@@ -61,6 +62,7 @@ function App() {
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />
+      <FloatingWhatsApp />
     </>
   );
 }

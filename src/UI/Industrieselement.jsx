@@ -1,7 +1,51 @@
-import React from "react";
-import { Quote ,GraduationCap , HeartPulse , ShoppingBag} from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Building2,
+  CheckCircle2,
+  Clapperboard,
+  Factory,
+  GraduationCap,
+  HeartPulse,
+  Landmark,
+  Phone,
+  Plane,
+  Rocket,
+  ShoppingBag,
+  Sprout,
+  Ticket,
+  Truck,
+  X,
+} from "lucide-react";
+
+const INDUSTRY_ICONS = {
+  startups: Rocket,
+  education: GraduationCap,
+  healthcare: HeartPulse,
+  retail: ShoppingBag,
+  finance: Landmark,
+  manufacturing: Factory,
+  realestate: Building2,
+  hospitality: Plane,
+  logistics: Truck,
+  agriculture: Sprout,
+  ticket: Ticket,
+  media: Clapperboard,
+};
 
 const Industrieselement = () => {
+  const [selectedIndustry, setSelectedIndustry] = useState(null);
+
+  useEffect(() => {
+    if (!selectedIndustry) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedIndustry(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedIndustry]);
   const INDUSTRIES = [
     {
       id: "startups",
@@ -451,59 +495,164 @@ const Industrieselement = () => {
 
   return (
     <>
-      <section className="py-32 bg-slate-50">
+      <section className="py-16 sm:py-24 bg-brand-surface border-b border-brand-earth/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+            <span className="inline-flex items-center rounded-full bg-brand-gold/20 border border-brand-gold/40 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-earth mb-3">
+              Industry Verticals
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-brand-teal tracking-tight">
               Expertise Across Verticals
             </h2>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-              Discover how we leverage specialized technology to solve complex
-              problems across 10 core industries.
+            <p className="mt-3 text-sm sm:text-base text-slate-600">
+              Select any industry box below to explore tailored architecture, workflows, and core solutions.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {INDUSTRIES.map((industry) => (
-              
-              <div className="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all group flex flex-col  h-full">
-                
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            {INDUSTRIES.map((industry) => {
+              const Icon = INDUSTRY_ICONS[industry.id] || Rocket;
+              return (
+                <button
+                  key={industry.id}
+                  type="button"
+                  onClick={() => setSelectedIndustry(industry)}
+                  className="group text-left rounded-2xl bg-white border border-brand-earth/15 p-5 shadow-xs hover:shadow-xl hover:-translate-y-1 hover:border-brand-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3.5">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold/20 text-brand-earth border border-brand-gold/30 group-hover:bg-brand-gold group-hover:text-slate-950 transition-colors">
+                        <Icon className="w-5 h-5" />
+                      </span>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-brand-earth bg-brand-earth-soft px-2.5 py-0.5 rounded-full">
+                        {industry.solutions.length} Solutions
+                      </span>
+                    </div>
 
-                <h3 className="text-2xl font-bold text-slate-900 mb-4 group-hover:text-blue-600 transition-colors">
-                  {industry.name}
-                </h3>
-                <p className="text-slate-600 mb-8 leading-relaxed">
-                  {industry.overview}
-                </p>
+                    <h3 className="text-base sm:text-lg font-bold text-brand-teal group-hover:text-brand-earth transition-colors">
+                      {industry.name}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-slate-600 leading-relaxed line-clamp-2">
+                      {industry.overview}
+                    </p>
+                  </div>
 
-                <div className="mt-0 ">
-                  <h4 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">
-                    Core Solutions
-                  </h4>
-                  <ul className="space-y-3">
-                    {industry.solutions.map((sol, idx) => (
-                      <li
-                        key={idx}
-                        className="flex gap-3 items-start group/sol"
-                      >
-                        <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-500 group-hover/sol:scale-125 transition-transform"></div>
-                        <div>
-                          <span className="block font-semibold text-slate-800 text-sm">
-                            {sol.title}
-                          </span>
-                          <span className="text-xs text-slate-500 leading-tight">
-                            {sol.description}
-                          </span>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brand-teal group-hover:text-brand-earth transition-colors">
+                    <span>View details</span>
+                    <ArrowUpRight className="w-4 h-4 text-brand-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
+
+      {/* Industry Details Popup Modal */}
+      <AnimatePresence>
+        {selectedIndustry && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedIndustry(null)}
+            className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="industry-modal-title"
+              className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl bg-white border border-brand-earth/15 shadow-2xl p-6 sm:p-8"
+            >
+              {(() => {
+                const ModalIcon = INDUSTRY_ICONS[selectedIndustry.id] || Rocket;
+                return (
+                  <>
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-center gap-3.5">
+                        <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-gold/20 text-brand-earth border border-brand-gold/40">
+                          <ModalIcon className="w-6 h-6" />
+                        </span>
+                        <div>
+                          <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-brand-earth">
+                            {selectedIndustry.solutions.length} Core Solutions
+                          </span>
+                          <h3
+                            id="industry-modal-title"
+                            className="text-xl sm:text-2xl font-extrabold text-brand-teal"
+                          >
+                            {selectedIndustry.name}
+                          </h3>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedIndustry(null)}
+                        aria-label="Close modal"
+                        className="rounded-full p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+                      >
+                        <X className="w-5 h-5" />
+                      </button>
+                    </div>
+
+                    <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      {selectedIndustry.overview}
+                    </p>
+
+                    <div className="mt-6">
+                      <h4 className="text-xs font-bold uppercase tracking-widest text-brand-earth mb-3">
+                        What We Build
+                      </h4>
+                      <div className="space-y-2.5">
+                        {selectedIndustry.solutions.map((sol, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-start gap-3 rounded-2xl bg-brand-surface border border-brand-earth/10 p-3.5 sm:p-4"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-brand-gold shrink-0 mt-0.5" />
+                            <div>
+                              <h5 className="text-sm font-bold text-brand-teal">
+                                {sol.title}
+                              </h5>
+                              <p className="mt-0.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                {sol.description}
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <p className="text-xs sm:text-sm font-medium text-slate-600">
+                        Need a custom solution for{" "}
+                        <span className="font-bold text-brand-teal">
+                          {selectedIndustry.name}
+                        </span>
+                        ?
+                      </p>
+                      <Link
+                        to="/contact"
+                        onClick={() => setSelectedIndustry(null)}
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold hover:bg-brand-gold-hover px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-950 shadow-sm transition-colors"
+                      >
+                        <Phone className="w-4 h-4" />
+                        <span>Book a Free Call</span>
+                      </Link>
+                    </div>
+                  </>
+                );
+              })()}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

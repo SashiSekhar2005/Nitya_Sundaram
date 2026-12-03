@@ -14,7 +14,7 @@ export default function AppDevelopment() {
       badge="Mobile App Development"
       title="Mobile Apps Users Love Daily"
       subtitle="Intuitive iOS and Android applications engineered for smooth offline-ready performance."
-      heroImage="/TechIMG/culture-workshop.jpg"
+      heroImage="/TechIMG/Appdevelopment.jpg"
       whatYouGet={[
         {
           icon: Smartphone,

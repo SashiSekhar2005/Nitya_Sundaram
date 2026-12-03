@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Helmet } from "react-helmet-async";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -11,10 +12,10 @@ import {
   Phone,
   Quote,
   Rocket,
+  Sparkles,
   Star,
   TrendingUp,
 } from "lucide-react";
-import { Compare } from "@/components/ui/compare";
 import Faqs from "@/Textanimation.jsx/Faqs";
 
 const processSteps = [
@@ -24,6 +25,155 @@ const processSteps = [
   { number: "04", title: "Launch", caption: "Deploy with confidence", icon: Rocket },
   { number: "05", title: "Grow", caption: "Optimize and scale", icon: TrendingUp },
 ];
+
+function ProjectShowcaseCard({ project }) {
+  const [view, setView] = useState("after");
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return undefined;
+    const timer = setInterval(() => {
+      setView((prev) => (prev === "after" ? "before" : "after"));
+    }, 3400);
+    return () => clearInterval(timer);
+  }, [paused]);
+
+  const activeImage = view === "before" ? project.beforeImage : project.afterImage;
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="rounded-3xl bg-brand-surface border border-brand-earth/15 p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-300 flex flex-col justify-between"
+    >
+      <div>
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-earth bg-brand-earth-soft px-3 py-1 rounded-full">
+            <Sparkles className="w-3 h-3 text-brand-gold" />
+            Transformation
+          </span>
+
+          <div className="inline-flex items-center rounded-full bg-white border border-brand-earth/15 p-0.5 shadow-xs">
+            {["before", "after"].map((mode) => {
+              const active = view === mode;
+              return (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => setView(mode)}
+                  className={`relative px-3 py-1 text-[11px] font-bold uppercase tracking-wide rounded-full transition-colors cursor-pointer ${active ? "text-slate-950" : "text-slate-500 hover:text-brand-teal"
+                    }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId={`toggle-${project.title}`}
+                      transition={{ type: "spring", stiffness: 380, damping: 28 }}
+                      className="absolute inset-0 rounded-full bg-brand-gold"
+                    />
+                  )}
+                  <span className="relative z-10">{mode}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-950">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={view}
+              initial={{ opacity: 0, scale: 1.06, clipPath: "inset(0 100% 0 0)" }}
+              animate={{ opacity: 1, scale: 1, clipPath: "inset(0 0% 0 0)" }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0"
+            >
+              <img
+                src={activeImage}
+                alt={`${project.title} - ${view}`}
+                loading="lazy"
+                className="h-full w-full object-cover object-top"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/75 to-transparent" />
+            </motion.div>
+          </AnimatePresence>
+
+          <div className="pointer-events-none absolute left-3 bottom-3 z-10">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur-md border ${view === "after"
+                ? "bg-brand-gold/90 text-slate-950 border-brand-gold"
+                : "bg-slate-900/80 text-white border-white/20"
+                }`}
+            >
+              {view === "after" ? "After · Live Solution" : "Before · Legacy State"}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-5">
+        <h3 className="text-lg sm:text-xl font-bold text-brand-teal">
+          {project.title}
+        </h3>
+        <p className="mt-1 text-xs sm:text-sm text-slate-600 line-clamp-2">
+          {project.summary}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function AnimatedTechStack({ items = [] }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [hoveredIndex, setHoveredIndex] = useState(null);
+
+  useEffect(() => {
+    if (hoveredIndex !== null || items.length <= 1) return undefined;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % items.length);
+    }, 1800);
+    return () => clearInterval(timer);
+  }, [hoveredIndex, items.length]);
+
+  const highlighted = hoveredIndex !== null ? hoveredIndex : activeIndex;
+
+  return (
+    <div className="flex flex-wrap gap-2.5 pt-2">
+      {items.map((tech, idx) => {
+        const isActive = idx === highlighted;
+        return (
+          <motion.span
+            key={tech}
+            initial={{ opacity: 0, y: 14, scale: 0.92 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{
+              duration: 0.35,
+              delay: idx * 0.06,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            whileHover={{ y: -4, scale: 1.05 }}
+            whileTap={{ scale: 0.97 }}
+            onMouseEnter={() => setHoveredIndex(idx)}
+            onMouseLeave={() => setHoveredIndex(null)}
+            className={`relative inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold border transition-all duration-300 cursor-default select-none ${isActive
+              ? "bg-brand-gold/15 border-brand-gold text-brand-teal shadow-md shadow-amber-500/15"
+              : "bg-brand-surface border-brand-earth/15 text-brand-teal shadow-xs hover:border-brand-gold/60"
+              }`}
+          >
+            <span
+              className={`h-2 w-2 rounded-full transition-all duration-300 ${isActive
+                ? "bg-brand-gold scale-110 shadow-[0_0_8px_rgba(229,169,60,0.8)]"
+                : "bg-brand-teal/30"
+                }`}
+            />
+            <span>{tech}</span>
+          </motion.span>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function ServiceDetailTemplate({
   seo,
@@ -50,40 +200,80 @@ export default function ServiceDetailTemplate({
       </Helmet>
 
       {/* 1. Hero Image */}
-      <section className="relative min-h-[60vh] md:min-h-[70vh] bg-brand-dark text-white flex items-center justify-center overflow-hidden pt-24 pb-14 px-4 sm:px-6 lg:px-8">
+      <section className="relative min-h-[75vh] sm:min-h-[84vh] lg:min-h-[90vh] bg-brand-dark text-white flex items-center overflow-hidden pt-20 pb-14 px-4 sm:px-6 lg:px-8">
         <img
           src={heroImage}
           alt={title}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/75 to-brand-dark/55" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-dark/55 to-brand-dark/15" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-transparent to-transparent" />
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center rounded-3xl bg-slate-950/55 backdrop-blur-md border border-white/15 px-6 py-8 sm:px-10 sm:py-12 shadow-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full bg-brand-gold/20 border border-brand-gold/40 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-gold mb-4">
-            {badge}
-          </span>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
-            {title}
-          </h1>
-          <p className="mt-4 text-sm sm:text-base md:text-xl text-slate-200 max-w-2xl mx-auto line-clamp-2">
-            {subtitle}
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-gold hover:bg-brand-gold-hover px-6 py-3 text-xs sm:text-sm font-bold text-slate-950 shadow-lg transition-colors"
+        <div className="relative z-20 max-w-7xl mx-auto w-full pt-2 pb-8 sm:pt-4 sm:pb-10">
+          <motion.div
+            key={title}
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.1 } },
+            }}
+            className="max-w-2xl text-left"
+          >
+            <motion.h1
+              variants={{
+                hidden: { opacity: 0, x: -24 },
+                visible: { opacity: 1, x: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
+              }}
+              className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]"
             >
-              <Phone className="w-4 h-4" />
-              <span>Book a Free Call</span>
-            </Link>
-            <Link
-              to="/work"
-              className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 px-6 py-3 text-xs sm:text-sm font-semibold text-white transition-colors"
+              {(() => {
+                const words = String(title || "").trim().split(" ");
+                if (words.length <= 2) return title;
+                const head = words.slice(0, -2).join(" ");
+                const tail = words.slice(-2).join(" ");
+                return (
+                  <>
+                    {head}{" "}
+                    <span className="text-brand-gold">{tail}</span>
+                  </>
+                );
+              })()}
+            </motion.h1>
+
+            <motion.p
+              variants={{
+                hidden: { opacity: 0, x: -20 },
+                visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+              }}
+              className="mt-4 text-sm sm:text-base md:text-xl text-white/95 font-medium max-w-xl line-clamp-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
             >
-              <span>See Our Work</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
+              {subtitle}
+            </motion.p>
+
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 14 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
+              }}
+              className="mt-7 flex flex-wrap items-center justify-start gap-3"
+            >
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-gold hover:bg-brand-gold-hover px-6 py-3 text-xs sm:text-sm font-bold text-slate-950 shadow-lg transition-colors"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Book a Free Call</span>
+              </Link>
+              <Link
+                to="/work"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 px-6 py-3 text-xs sm:text-sm font-semibold text-white backdrop-blur-sm transition-colors"
+              >
+                <span>See Our Work</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
@@ -135,42 +325,13 @@ export default function ServiceDetailTemplate({
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Project 1: Before / After Compare Slider */}
-            {compareProject && (
-              <div className="rounded-3xl bg-brand-surface border border-brand-earth/15 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-brand-earth bg-brand-earth-soft px-3 py-1 rounded-full">
-                      Before / After
-                    </span>
-                    <span className="text-xs font-semibold text-brand-teal">
-                      Slide to Compare
-                    </span>
-                  </div>
-                  <div className="h-56 sm:h-72 w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-900">
-                    <Compare
-                      firstImage={compareProject.beforeImage}
-                      secondImage={compareProject.afterImage}
-                      className="w-full h-full"
-                      slideMode="hover"
-                    />
-                  </div>
-                </div>
-                <div className="mt-5">
-                  <h3 className="text-lg sm:text-xl font-bold text-brand-teal">
-                    {compareProject.title}
-                  </h3>
-                  <p className="mt-1 text-xs sm:text-sm text-slate-600 line-clamp-2">
-                    {compareProject.summary}
-                  </p>
-                </div>
-              </div>
-            )}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            {/* Project 1: Animated Before / After Showcase */}
+            {compareProject && <ProjectShowcaseCard project={compareProject} />}
 
             {/* Project 2: Device Mockup Card */}
             {mockupProject && (
-              <div className="rounded-3xl bg-brand-surface border border-brand-earth/15 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+              <div className="rounded-3xl bg-brand-surface border border-brand-earth/15 p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-brand-gold/40 transition-all duration-300 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-brand-earth bg-brand-earth-soft px-3 py-1 rounded-full">
@@ -183,24 +344,29 @@ export default function ServiceDetailTemplate({
                   </div>
 
                   {/* Laptop + Phone Mockup */}
-                  <div className="relative h-56 sm:h-72 flex items-center justify-center rounded-2xl bg-gradient-to-br from-slate-900 to-brand-teal p-4 overflow-hidden">
-                    <div className="w-[82%] rounded-t-xl border border-slate-700 bg-slate-950 p-1.5 shadow-xl">
-                      <div className="aspect-[16/10] w-full overflow-hidden rounded-md">
-                        <img
-                          src={mockupProject.image}
-                          alt={mockupProject.title}
-                          loading="lazy"
-                          className="h-full w-full object-cover"
-                        />
+                  <div className="relative aspect-[16/10] w-full flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-brand-teal p-5 sm:p-7 overflow-hidden">
+                    <div className="w-[76%] max-w-[400px] flex flex-col items-center">
+                      <div className="w-full rounded-t-xl border border-slate-700/90 bg-slate-950 p-1.5 shadow-2xl">
+                        <div className="aspect-[16/10] w-full overflow-hidden rounded-md bg-slate-900">
+                          <img
+                            src={mockupProject.image}
+                            alt={mockupProject.title}
+                            loading="lazy"
+                            className="h-full w-full object-cover object-top"
+                          />
+                        </div>
                       </div>
+                      <div className="h-2 w-[108%] rounded-b-lg bg-gradient-to-b from-slate-500 to-slate-700 shadow-lg" />
                     </div>
-                    <div className="absolute right-4 bottom-3 w-[24%] max-w-[82px] rounded-xl border-2 border-slate-800 bg-slate-950 p-1 shadow-2xl">
-                      <div className="aspect-[9/16] w-full overflow-hidden rounded-md">
+
+                    <div className="absolute right-4 bottom-3 sm:right-6 sm:bottom-4 w-[18%] max-w-[74px] rounded-xl border-2 border-slate-700 bg-slate-950 p-1 shadow-2xl">
+                      <div className="mx-auto mb-1 h-0.5 w-5 rounded-full bg-slate-700" />
+                      <div className="aspect-[9/16] w-full overflow-hidden rounded-md bg-slate-900">
                         <img
                           src={mockupProject.image}
                           alt={`${mockupProject.title} mobile`}
                           loading="lazy"
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-cover object-left-top"
                         />
                       </div>
                     </div>
@@ -264,16 +430,7 @@ export default function ServiceDetailTemplate({
             <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-teal">
               Tools We Build With
             </h2>
-            <div className="flex flex-wrap gap-2.5 pt-2">
-              {techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-xl bg-brand-surface border border-brand-earth/15 px-4 py-2 text-xs sm:text-sm font-bold text-brand-teal shadow-xs"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+            <AnimatedTechStack items={techStack} />
           </div>
 
           {/* 1 Testimonial */}

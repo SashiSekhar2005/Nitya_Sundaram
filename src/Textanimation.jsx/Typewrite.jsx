@@ -1,7 +1,8 @@
 "use client";
 import React from "react";
 import { Link } from "react-router";
-import { ArrowRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppButton";
 
 export function Typewriter() {
   return (
@@ -53,7 +54,7 @@ export function Typewriter() {
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 px-6 py-3.5 text-sm font-semibold text-emerald-100 transition-all duration-200"
           >
-            <MessageCircle className="w-4 h-4 text-emerald-300" />
+            <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
             <span>WhatsApp</span>
           </a>
         </div>

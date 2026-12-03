@@ -14,7 +14,7 @@ export default function CloudDevelopment() {
       badge="Cloud & DevOps"
       title="Reliable Cloud Built for Zero Downtime"
       subtitle="Automated deployments, auto-scaling infrastructure, and 24/7 monitoring for peace of mind."
-      heroImage="/TechIMG/culture-celebration.jpg"
+      heroImage="/TechIMG/CLoud&devops.png"
       whatYouGet={[
         {
           icon: Cloud,

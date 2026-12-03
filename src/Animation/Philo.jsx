@@ -1,34 +1,46 @@
 "use client";
 import React from "react";
 import { Users } from "lucide-react";
-
-// Swap this path when your real team group photo is ready in public/TechIMG/
-const TEAM_HERO_IMAGE = "/TechIMG/Businesses Trust SDH_result1.webp";
+import MagicRings from "@/components/ui/MagicRings";
 
 export function SparklesPreview() {
   return (
-    <section className="relative w-full min-h-[65vh] md:min-h-[75vh] bg-brand-dark text-white flex items-end md:items-center justify-center overflow-hidden pt-24 pb-12 px-4 sm:px-6 lg:px-8">
-      {/* Team / Studio Photo Background */}
-      <img
-        src={TEAM_HERO_IMAGE}
-        alt="Nitya Sundaram Productions team"
-        className="absolute inset-0 h-full w-full object-cover object-center"
-      />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/65 to-brand-dark/45" />
+    <section className="relative w-full min-h-[70vh] sm:min-h-[75vh] md:min-h-[90vh] bg-brand-dark text-white flex items-center justify-center overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-20 px-4 sm:px-6 lg:px-8">
+      {/* MagicRings WebGL2 Background covering the full section */}
+      <div className="absolute inset-0 z-0">
+        <MagicRings
+          color="#A855F7"
+          colorTwo="#6366F1"
+          motion="pulse"
+          ringCount={10}
+          baseRadius={0.28}
+          radiusStep={0.14}
+          expansion={0.14}
+          taper={1.08}
+          speed={1}
+          lineThickness={2}
+          glow={1.1}
+          hoverScale={1.2}
+          followMouse={true}
+          mouseInfluence={0.15}
+          parallax={0.05}
+          clickBurst={true}
+        />
+      </div>
 
-      {/* Foreground Hero Content */}
-      <div className="relative z-10 max-w-4xl mx-auto text-center rounded-3xl bg-slate-950/55 backdrop-blur-md border border-white/15 px-6 py-8 sm:px-10 sm:py-12 shadow-2xl">
-        <span className="inline-flex items-center gap-2 rounded-full bg-brand-gold/20 border border-brand-gold/40 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-gold mb-4">
-          <Users className="w-3.5 h-3.5" />
-          About Nitya Sundaram Productions
-        </span>
+      {/* Subtle radial scrim for crisp centered text legibility */}
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,rgba(6,6,11,0.48)_0%,rgba(6,6,11,0.18)_60%,rgba(6,6,11,0.55)_100%)]" />
 
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
+      {/* Foreground Hero Content (centered, mobile responsive) */}
+      <div className="pointer-events-none relative z-10 w-full max-w-4xl mx-auto text-center px-2 sm:px-6 py-6 sm:py-10">
+        
+
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
           Where Vision Meets{" "}
           <span className="text-brand-gold">Precision</span>
         </h1>
 
-        <p className="mt-4 text-sm sm:text-base md:text-xl text-slate-200 max-w-2xl mx-auto">
+        <p className="mt-4 text-sm sm:text-base md:text-xl text-white/95 font-medium max-w-xl sm:max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
           A purpose-driven creative and technology studio crafting scalable digital systems.
         </p>
       </div>

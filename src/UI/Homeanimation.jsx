@@ -31,8 +31,8 @@ export default function TextSequence() {
   const [index, setIndex] = useState(0);
 
   return (
-    <div className="w-full flex items-center justify-center text-white overflow-hidden px-4">
-      <div className="text-center space-y-4 max-w-6xl mx-auto">
+    <div className="w-full flex items-center justify-center text-white overflow-hidden px-2 sm:px-4">
+      <div className="text-center space-y-3 sm:space-y-4 max-w-7xl mx-auto w-full">
         <TextType
           as="h1"
           text={titles}
@@ -47,7 +47,7 @@ export default function TextSequence() {
           onSentenceComplete={(_, completedIndex) =>
             setIndex((completedIndex + 1) % items.length)
           }
-          className="text-xl sm:text-3xl md:text-6xl lg:text-7xl font-black tracking-wide leading-tight min-h-[2.6em] md:min-h-[2.2em]"
+          className="whitespace-nowrap text-[clamp(0.85rem,3.1vw,3.1rem)] font-black tracking-wide leading-tight min-h-[1.35em]"
         />
 
         <AnimatePresence mode="wait">
@@ -57,7 +57,7 @@ export default function TextSequence() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: -8, filter: "blur(6px)" }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="text-xs sm:text-base md:text-3xl lg:text-4xl font-semibold tracking-wider text-white/90"
+            className="whitespace-nowrap text-[clamp(0.7rem,1.65vw,1.6rem)] font-semibold tracking-wider text-white/90"
           >
             {items[index].subtitle}
           </motion.h2>

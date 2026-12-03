@@ -3,6 +3,8 @@ import { Link } from "react-router";
 import { Helmet } from "react-helmet-async";
 import { ArrowUpRight, Cloud, Code2, Cpu, Globe, Megaphone, Smartphone } from "lucide-react";
 import Faqs from "@/Textanimation.jsx/Faqs";
+import GridScan from "@/components/ui/GridScan";
+import StrokeText from "@/components/ui/StrokeText";
 
 const serviceCards = [
   {
@@ -10,7 +12,7 @@ const serviceCards = [
     tag: "Intelligent Automation",
     description: "Custom AI chatbots, predictive analytics, and smart business workflows.",
     link: "/services/ai&ml",
-    image: "/TechIMG/Dashbord_result1.webp",
+    image: "/TechIMG/Ai_mage.png",
     icon: Cpu,
   },
   {
@@ -18,7 +20,7 @@ const serviceCards = [
     tag: "Web Platforms",
     description: "Fast, SEO-ready websites and conversion-focused web applications.",
     link: "/services/websitedevelopment",
-    image: "/TechIMG/Businesses Trust SDH_result1.webp",
+    image: "/TechIMG/Web.avif",
     icon: Globe,
   },
   {
@@ -26,7 +28,7 @@ const serviceCards = [
     tag: "iOS & Android",
     description: "Intuitive native and cross-platform apps built for everyday speed.",
     link: "/services/appdevelopment",
-    image: "/TechIMG/culture-workshop.jpg",
+    image: "/TechIMG/Appdevelopment.jpg",
     icon: Smartphone,
   },
   {
@@ -34,7 +36,7 @@ const serviceCards = [
     tag: "Enterprise Systems",
     description: "Tailored internal tools, APIs, and scalable backend architectures.",
     link: "/services/softwaredevelpoment",
-    image: "/TechIMG/culture-coding.jpg",
+    image: "/TechIMG/software.jpg",
     icon: Code2,
   },
   {
@@ -42,7 +44,7 @@ const serviceCards = [
     tag: "Brand Growth",
     description: "Technical SEO, content strategy, and ROI-driven ad campaigns.",
     link: "/services/digitalmarketing",
-    image: "/TechIMG/culture-standup.jpg",
+    image: "/TechIMG/Digital.jpeg",
     icon: Megaphone,
   },
   {
@@ -50,7 +52,7 @@ const serviceCards = [
     tag: "Infrastructure",
     description: "AWS/GCP architecture, CI/CD automation, and zero-downtime hosting.",
     link: "/services/cloud&webhosting",
-    image: "/TechIMG/culture-celebration.jpg",
+    image: "/TechIMG/CLoud&devops.png",
     icon: Cloud,
   },
 ];
@@ -93,14 +95,42 @@ const Services = () => {
 
       {/* Services Hero */}
       <section className="relative bg-brand-dark text-white pt-28 pb-16 sm:pt-32 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(229,169,60,0.14),transparent_60%)]" />
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
+        <div className="absolute inset-0 z-0">
+          <GridScan
+            linesColor="#4d4757"
+            scanColor="#7dd3fc"
+            cells={8}
+            depth={3}
+            scanDuration={2.4}
+            scanDelay={1.6}
+            clickEffect="ping"
+          />
+        </div>
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,rgba(6,6,11,0.55)_0%,rgba(6,6,11,0.25)_55%,rgba(6,6,11,0.65)_100%)]" />
+        <div className="pointer-events-none relative z-10 max-w-4xl mx-auto text-center">
           <span className="inline-flex items-center rounded-full bg-brand-gold/20 border border-brand-gold/40 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-gold mb-4">
             Our Capabilities
           </span>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
-            Services Built for{" "}
-            <span className="text-brand-gold">Real Growth</span>
+          <h1 className="w-full flex justify-center">
+            <StrokeText
+              text="Services Built for Real Growth"
+              strokeColor="#e5a93c"
+              fillColor="#ffffff"
+              strokeStyle="solid"
+              strokeWidth={1.5}
+              drawDuration={1.4}
+              fillDelay={0.15}
+              stagger={0.04}
+              ease="power2.out"
+              trigger="mount"
+              fillMode="wipe"
+              wipeFrom="left"
+              fontSize={64}
+              fontWeight={800}
+              letterSpacing={-1.5}
+              hoverRedraw={true}
+              className="pointer-events-auto"
+            />
           </h1>
           <p className="mt-4 text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto">
             Select any service below to view deliverables, sample projects, process, and tech stack.

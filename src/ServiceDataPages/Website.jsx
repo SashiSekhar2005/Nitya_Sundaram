@@ -14,7 +14,7 @@ export default function WebDevelopment() {
       badge="Website Development"
       title="Fast, Conversion-Focused Websites"
       subtitle="Custom, mobile-first websites and web apps engineered for speed, clarity, and search visibility."
-      heroImage="/TechIMG/Businesses Trust SDH_result1.webp"
+      heroImage="/TechIMG/Web.avif"
       whatYouGet={[
         {
           icon: Globe,

@@ -130,42 +130,42 @@ function Scrollitem(){
       category: "Website Development",
       content: "Fast, SEO-ready, and conversion-focused digital homes.",
       link: "/services/websitedevelopment",
-      src: "/TechIMG/Businesses Trust SDH_result1.webp",
+      src: "/TechIMG/Web.avif",
       icon: Globe,
     },
     {
       category: "App Development",
       content: "Smooth iOS and Android apps built for daily speed.",
       link: "/services/appdevelopment",
-      src: "/TechIMG/culture-workshop.jpg",
+      src: "/TechIMG/Appdevelopment.jpg",
       icon: Smartphone,
     },
     {
       category: "Custom Software",
       content: "Tailor-made portals and APIs built for your workflow.",
       link: "/services/softwaredevelpoment",
-      src: "/TechIMG/culture-coding.jpg",
+      src: "/TechIMG/software.jpg",
       icon: Code2,
     },
     {
       category: "AI & ML",
       content: "Intelligent automation that works silently in the background.",
       link: "/services/ai&ml",
-      src: "/TechIMG/Dashbord_result1.webp",
+      src: "/TechIMG/Ai_mage.png",
       icon: Cpu,
     },
     {
       category: "Digital Marketing",
       content: "Technical SEO and campaigns focused on measurable growth.",
       link: "/services/digitalmarketing",
-      src: "/TechIMG/culture-standup.jpg",
+      src: "/TechIMG/Digital.jpeg",
       icon: Megaphone,
     },
     {
       category: "Cloud & DevOps",
       content: "Reliable cloud infrastructure built for zero-downtime scale.",
       link: "/services/cloud&webhosting",
-      src: "/TechIMG/culture-celebration.jpg",
+      src: "/TechIMG/CLoud&devops.png",
       icon: Cloud,
     },
   ];
@@ -203,7 +203,7 @@ function Scrollitem(){
                   src={item.src}
                   alt={item.category}
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="absolute inset-0 h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/25 group-hover:from-slate-950/95 transition-colors" />
 

@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 import { SparklesPreview } from '@/Animation/Philo';
-import { Tagline, Story, FiveElements, MeetTheTeam, CultureGallery, Vision, Values, Diff } from '@/UI/Aboutelement';
+import { Tagline, Story, FiveElements, MeetTheTeam, CultureGallery, Values, Diff } from '@/UI/Aboutelement';
 import { Helmet } from "react-helmet-async";
 import Faqs from '@/Textanimation.jsx/Faqs';
 
@@ -75,9 +75,7 @@ Where vision meets precision—and ideas become legacy.
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto rounded-3xl bg-white/80 backdrop-blur-xl border border-white/90 ring-1 ring-brand-earth/15 p-6 sm:p-10 shadow-[0_8px_30px_rgba(15,76,92,0.06)] text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-brand-gold/20 border border-brand-gold/40 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-brand-earth mb-4">
-            Our Mission
-          </span>
+          
 
           <p className="text-base sm:text-xl md:text-2xl font-semibold text-brand-teal leading-relaxed">
             At Nitya Sundaram Productions, we partner with visionaries to turn ambitious ideas into scalable, human-centered digital products. Guided by Execution Excellence and mindful design, we build reliable web, mobile, AI, and cloud systems that create lasting value.
@@ -120,7 +118,6 @@ Where vision meets precision—and ideas become legacy.
       <FiveElements />
       <MeetTheTeam />
       <CultureGallery />
-      <Vision />
       <Values />
       <Diff />
     </div>
